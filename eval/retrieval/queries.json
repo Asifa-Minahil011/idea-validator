@@ -1,0 +1,22 @@
+[
+  {"query": "macOS countdown timer that fills the screen with animated creatures", "expected": ["card_02fbaaef96"]},
+  {"query": "apps that help improve memory", "expected": ["card_b5dc2b4330"]},
+  {"query": "startup raising hundreds of millions to modernise doctor's offices", "expected": ["card_9bc4cb732d"]},
+  {"query": "open source alternative to pytrends for search trend data", "expected": ["card_7770b59772"]},
+  {"query": "self-hosted ecommerce platform to move away from Shopify", "expected": ["card_80a0b0856b"]},
+  {"query": "protect a website from bots using honeytraps", "expected": ["card_ee800de3c2"]},
+  {"query": "post-quantum cryptography server for legacy systems", "expected": ["card_7fda4d0d01"]},
+  {"query": "Bafle", "expected": ["card_45bda85931"]},
+  {"query": "jam with friends and AI agents in a shared music workstation", "expected": ["card_9810f8eaa3"]},
+  {"query": "I tried a memory palace instead of Elasticsearch", "expected": ["card_f52d71cad6"]},
+  {"query": "how many bootstrapped SaaS launches succeeded in 2026", "expected": ["card_caf2d7b84e"]},
+  {"query": "voice agents for outbound sales calls that reach voicemail", "expected": ["card_f3e121a056"]},
+  {"query": "patch Linux kernel vulnerabilities at runtime with eBPF", "expected": ["card_9ca1fff4ce"]},
+  {"query": "convert any file or page to PDF", "expected": ["card_862f23bfdb"]},
+  {"query": "AI tool to analyse a GitHub repository", "expected": ["card_a4ef3dff2b"]},
+  {"query": "save ChatGPT and Claude conversations into Obsidian", "expected": ["card_db6b9fda58"]},
+  {"query": "turn a textbook chapter into a free online quiz", "expected": ["card_cb1eb0d91f"]},
+  {"query": "disassemble real machines with every statement sourced", "expected": ["card_8181dfb986"]},
+  {"query": "framework for running many AI agents at once", "expected": ["card_e006ed8d40"]},
+  {"query": "social listening tools for indie developers", "expected": ["card_b41643c298"]}
+]
