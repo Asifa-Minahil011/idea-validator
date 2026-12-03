@@ -30,3 +30,8 @@ CREATE TABLE IF NOT EXISTS ingestion_runs (
     dropped    int NOT NULL,
     started_at timestamptz DEFAULT now()
 );
+
+-- Keyword search (used by M6 /search)
+ALTER TABLE cards ADD COLUMN IF NOT EXISTS tsv tsvector
+  GENERATED ALWAYS AS (to_tsvector('english', coalesce(name,'') || ' ' || coalesce(text,''))) STORED;
+CREATE INDEX IF NOT EXISTS cards_tsv_idx ON cards USING GIN (tsv);
