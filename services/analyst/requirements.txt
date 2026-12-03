@@ -1,0 +1,4 @@
+psycopg[binary]==3.2.3
+qdrant-client==1.11.3
+scikit-learn==1.5.2
+numpy<2.0
