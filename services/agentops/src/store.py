@@ -3,7 +3,7 @@ import json
 import os
 import re
 import threading
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -33,7 +33,7 @@ def append(rec: dict[str, Any]) -> dict[str, Any]:
         if rec.get("step_id") is None:
             rec["step_id"] = _counters[run_id] + 1
         _counters[run_id] += 1
-        rec.setdefault("ts", datetime.now(timezone.utc).isoformat())
+        rec.setdefault("ts", datetime.now(UTC).isoformat())
         with path.open("a") as f:
             f.write(json.dumps(rec, default=str) + "\n")
     return rec

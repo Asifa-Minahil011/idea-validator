@@ -1,5 +1,4 @@
 import pytest
-
 from src.models import EvidenceItem
 from src.scorers import DIMENSIONS, run_scorers, score_dimension
 

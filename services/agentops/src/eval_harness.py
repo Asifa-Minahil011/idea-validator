@@ -13,7 +13,7 @@ import json
 import os
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -123,7 +123,7 @@ def run(gateway: str, agentops: str | None, eval_set: str, out_dir: str) -> dict
                 cost = sum((r.get("cost_usd") or 0) for r in t.get("records", []))
                 traced += 1
                 within += 1 if cost <= budget else 0
-            except Exception:
+            except Exception:  # noqa: BLE001, S110
                 pass
         details.append({"id": row.get("id"), "human": row["human_verdict"], "predicted": pred, "run_id": out["run_id"]})
     summary = summarise(pairs)
@@ -131,7 +131,7 @@ def run(gateway: str, agentops: str | None, eval_set: str, out_dir: str) -> dict
         "evidence_cited_rate": round(cited / scored, 4) if scored else None,
         "within_budget_rate": round(within / traced, 4) if traced else None,
     }
-    summary["generated_at"] = datetime.now(timezone.utc).isoformat()
+    summary["generated_at"] = datetime.now(UTC).isoformat()
     Path(out_dir).mkdir(parents=True, exist_ok=True)
     (Path(out_dir) / f"eval-{int(time.time())}.json").write_text(json.dumps({**summary, "details": details}, indent=2))
     return summary

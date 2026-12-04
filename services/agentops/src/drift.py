@@ -1,7 +1,7 @@
 """Drift reports, produced after each ingestion: data freshness, niche coverage, verdict distribution shift."""
 import json
 import os
-from datetime import date, datetime, timezone
+from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
 
@@ -20,7 +20,7 @@ def drift_dir() -> Path:
 
 
 def record_ingestion(rec: dict[str, Any]) -> dict[str, Any]:
-    rec = {**rec, "recorded_at": datetime.now(timezone.utc).isoformat()}
+    rec = {**rec, "recorded_at": datetime.now(UTC).isoformat()}
     with (drift_dir() / "ingestion.jsonl").open("a") as f:
         f.write(json.dumps(rec) + "\n")
     return rec
@@ -45,7 +45,7 @@ def total_variation(p: dict[str, float], q: dict[str, float]) -> float:
 
 def save_baseline() -> dict[str, Any]:
     counts = stats.compute()["verdicts"]
-    base = {"counts": counts, "saved_at": datetime.now(timezone.utc).isoformat()}
+    base = {"counts": counts, "saved_at": datetime.now(UTC).isoformat()}
     (drift_dir() / "verdict_baseline.json").write_text(json.dumps(base))
     return base
 
@@ -57,7 +57,7 @@ def _days_old(iso_day: str | None) -> float | None:
         d = date.fromisoformat(iso_day[:10])
     except ValueError:
         return None
-    return (datetime.now(timezone.utc).date() - d).days
+    return (datetime.now(UTC).date() - d).days
 
 
 def report() -> dict[str, Any]:
@@ -95,7 +95,7 @@ def report() -> dict[str, Any]:
     if shift is not None and shift > SHIFT_THRESHOLD:
         flags.append(f"verdict distribution shifted by {shift} (threshold {SHIFT_THRESHOLD})")
     return {
-        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "generated_at": datetime.now(UTC).isoformat(),
         "ingestions_recorded": len(ing),
         "total_cards": total_cards,
         "freshness": freshness,

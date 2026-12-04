@@ -24,7 +24,7 @@ def scan() -> list[dict[str, Any]]:
             if not p.is_file() or p.suffix not in EXTS:
                 continue
             text = p.read_text(errors="ignore")
-            m = re.search(r"^version:\s*([\w.@-]+)", text, re.M)
+            m = re.search(r"^version:\s*([\w.@-]+)", text, re.MULTILINE)
             items.append(
                 {
                     "kind": d.name,
