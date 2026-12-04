@@ -29,8 +29,8 @@ spec:
           securityContext: { runAsNonRoot: true, runAsUser: 1000, allowPrivilegeEscalation: false }
           # Starting values. Replace with numbers from `kubectl top pods` (see docs/measurements.md).
           resources:
-            requests: { cpu: 100m, memory: 128Mi }
-            limits: { cpu: 500m, memory: 384Mi }
+            requests: { cpu: 100m, memory: 64Mi }
+            limits: { cpu: 500m, memory: 192Mi }
 ---
 apiVersion: v1
 kind: Service
