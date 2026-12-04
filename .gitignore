@@ -7,3 +7,5 @@ data/
 models/
 
 !jobs/finetune/data/
+
+!jobs/finetune/data/
