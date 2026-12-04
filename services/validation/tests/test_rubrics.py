@@ -1,7 +1,6 @@
 import json
 from pathlib import Path
 
-
 RUBRIC_PATH = (
     Path(__file__).resolve().parents[3]
     / "rubrics"

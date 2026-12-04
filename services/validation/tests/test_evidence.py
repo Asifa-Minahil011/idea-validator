@@ -1,7 +1,6 @@
 import pytest
-
-from src.models import EvidenceItem, ScoreResult
 from src.evidence import validate_evidence
+from src.models import EvidenceItem, ScoreResult
 
 
 def sample_result(dimension="demand_pain", evidence_ids=None):

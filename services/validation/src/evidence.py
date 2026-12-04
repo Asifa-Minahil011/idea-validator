@@ -1,6 +1,5 @@
 from .models import EvidenceItem, ScoreResult
 
-
 STUDENT_DIMENSIONS = {"learning_value", "portfolio_value"}
 
 

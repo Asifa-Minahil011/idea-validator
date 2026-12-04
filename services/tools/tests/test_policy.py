@@ -1,5 +1,6 @@
-from src.sanitiser import sanitise
 from src.policy import is_allowed
+from src.sanitiser import sanitise
+
 
 def test_blocked_domain():
     assert not is_allowed("https://evil.example.com/x")
@@ -22,7 +23,6 @@ import asyncio
 
 import httpx
 import respx
-
 from src import policy
 
 
