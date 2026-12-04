@@ -33,10 +33,13 @@ pipeline {
     stage('Deploy') {
       steps {
         sh '''
-          kubectl apply -f k8s/10-config.yaml -f k8s/50-networkpolicy.yaml
+          kubectl apply -f k8s/10-config.yaml -f k8s/20-data.yaml -f k8s/40-ingress.yaml -f k8s/50-networkpolicy.yaml
+          # render the commit tag into each manifest, so Git (not a manual set-image) decides what runs
+          for f in k8s/30-gateway.yaml k8s/31-ui.yaml k8s/32-agentops.yaml; do
+            sed "/image: .*:dev/ s#:dev#:$TAG#" $f | kubectl apply -f -
+          done
           for s in $SERVICES; do
             kind=deploy; [ "$s" = agentops ] && kind=statefulset   # agentops owns a volume, so it is a StatefulSet
-            kubectl -n $NS set image $kind/$s $s=$REGISTRY/$s:$TAG
             kubectl -n $NS rollout status $kind/$s --timeout=180s
           done
         '''
