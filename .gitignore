@@ -5,3 +5,7 @@ __pycache__/
 *.safetensors
 data/
 models/
+
+!jobs/finetune/data/
+
+!jobs/finetune/data/
