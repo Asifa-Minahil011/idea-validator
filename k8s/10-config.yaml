@@ -1,0 +1,48 @@
+# Secrets are NOT in git. Create them with: ./scripts/create-secrets.sh (reads .env)
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: platform-config
+  namespace: idea-validator
+data:
+  RUBRIC_VERSION: "r1"
+  CACHE_TTL_SECONDS: "3600"
+  RUN_BUDGET_USD: "0.10"
+  CORS_ORIGIN: "*"
+  REDIS_URL: "redis://redis:6379"
+  # Leave empty until Person B's orchestrator is deployed, then set to http://orchestrator:8000
+  ORCHESTRATOR_URL: ""
+  KB_URL: "http://kb:8000"
+  TOOLS_URL: "http://tools:8000"
+  SCORER_URL: "http://scorer:8000"
+  VERDICT_URL: "http://verdict:8000"
+  CRITIC_URL: "http://critic:8000"
+  TRACE_URL: "http://agentops:8000"
+---
+# Person B's Verdict Engine loads this file (mounted as a volume). Final tuned values go here.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: verdict-rules
+  namespace: idea-validator
+data:
+  rules.json: |
+    {
+      "version": "w1",
+      "thresholds": { "T_go": 70, "T_no": 50, "floor": 1.5, "min_confidence": 0.5 },
+      "weights": {
+        "startup":        { "demand_pain": 25, "competition": 20, "differentiation": 20, "feasibility": 15, "risk": 15, "learning": 5 },
+        "portfolio":      { "demand_pain": 15, "competition": 15, "differentiation": 15, "feasibility": 25, "risk": 10, "learning": 20 },
+        "course_project": { "demand_pain": 10, "competition": 10, "differentiation": 15, "feasibility": 35, "risk": 10, "learning": 20 }
+      },
+      "gates": { "min_sources": 3, "min_platforms": 2, "duplicate_override_differentiation": 3 }
+    }
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: budgets
+  namespace: idea-validator
+data:
+  budgets.json: |
+    { "max_tokens": 60000, "max_pages": 40, "max_steps": 60, "max_cost_usd": 0.10 }

@@ -1,0 +1,66 @@
+# Templates for Person A (scouts, ingestion) and Person C (evaluation). Images are placeholders.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: scout-hn
+  namespace: idea-validator
+spec:
+  schedule: "0 */6 * * *"
+  concurrencyPolicy: Forbid
+  suspend: true                         # un-suspend when A's scouts image exists
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      template:
+        spec:
+          restartPolicy: OnFailure
+          containers:
+            - name: scout
+              image: localhost:5001/scouts:dev
+              args: ["--source", "hn"]
+              envFrom: [{ configMapRef: { name: platform-config } }]   # scouts call TOOLS_URL only, never the internet
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: ingestion
+  namespace: idea-validator
+spec:
+  schedule: "30 */6 * * *"
+  concurrencyPolicy: Forbid
+  suspend: true
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: OnFailure
+          containers:
+            - name: ingestion
+              image: localhost:5001/ingestion:dev
+              envFrom:
+                - configMapRef: { name: platform-config }
+                - secretRef: { name: platform-secrets }
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: evaluation
+  namespace: idea-validator
+spec:
+  backoffLimit: 0
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: eval
+          image: localhost:5001/agentops:dev
+          command: ["python", "-m", "src.eval_harness"]
+          envFrom:
+            - configMapRef: { name: platform-config }
+          env:
+            - { name: GATEWAY_URL, value: "http://gateway:8000" }
+            - { name: AGENTOPS_URL, value: "http://agentops:8000" }
+            - { name: EVAL_OUT, value: /tmp/results }
+            # Replace with the team's real labelled set by mounting a ConfigMap and pointing EVAL_SET at it
+            - { name: EVAL_SET, value: /app/eval/labelled.sample.jsonl }
+          securityContext: { runAsNonRoot: true, runAsUser: 1000 }
