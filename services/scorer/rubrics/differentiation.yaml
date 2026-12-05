@@ -1,0 +1,10 @@
+version: '2.0'
+anchors:
+  '0': Evidence shows the idea is essentially a copy of an existing alternative, with
+    no distinction.
+  '1': The proposed difference is vague or unsupported by evidence.
+  '2': A difference is proposed but it is unclear or minor compared with the alternatives.
+  '3': A plausible difference is supported by some evidence.
+  '4': A clear differentiator against specific alternatives is supported by evidence.
+  '5': A compelling, evidence-backed distinction addresses a need that existing alternatives
+    do not.

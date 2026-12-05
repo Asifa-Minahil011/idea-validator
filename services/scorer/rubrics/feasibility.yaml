@@ -1,0 +1,10 @@
+version: '2.0'
+anchors:
+  '0': Evidence shows the idea cannot be built with the student's available skills,
+    time or resources.
+  '1': Implementation appears unrealistic with available resources.
+  '2': Major technical or resource barriers remain unresolved.
+  '3': A basic implementation appears possible, but some constraints remain.
+  '4': A realistic implementation plan fits the available skills and resources.
+  '5': A validated implementation approach fits the constraints and has demonstrated
+    feasibility.
