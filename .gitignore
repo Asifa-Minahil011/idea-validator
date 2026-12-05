@@ -5,3 +5,6 @@ __pycache__/
 *.safetensors
 data/
 models/
+
+.pytest_cache/
+*.pyc

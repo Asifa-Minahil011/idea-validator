@@ -1,116 +1,434 @@
 {
-  "version": "1.1",
+  "version": "2.0",
   "scale": {
     "minimum": 0,
     "maximum": 5,
-    "0": "Insufficient evidence: abstain instead of assigning zero",
-    "scored_range": "Integer scores from 1 to 5"
+    "scored_range": "Numeric scores from 0 to 5; decimals are allowed",
+    "0": "A real score: the lowest-quality evidence-supported assessment. It is not an abstention.",
+    "abstention": "Missing or insufficient evidence is an abstention (score null), never a 0."
   },
   "dimensions": {
     "demand_pain": {
       "description": "Evidence that a real target audience experiences the stated problem.",
       "anchors": {
+        "0": "Evidence indicates the target audience does not experience the stated problem.",
         "1": "Problem is vague or supported only by assumptions.",
         "2": "Limited indications of the problem, with little audience evidence.",
         "3": "Some credible evidence that the target audience experiences the problem.",
         "4": "Multiple credible sources demonstrate a recurring problem.",
         "5": "Strong, consistent evidence demonstrates a frequent and significant problem."
       },
-      "worked_example": {
-        "scenario": "Multiple student interviews describe difficulty tracking assignment deadlines.",
-        "illustrative_score": 4,
-        "reason": "Several independent accounts support a recurring student problem.",
-        "required_evidence": ["RESEARCH-001"]
-      }
+      "worked_examples": [
+        {
+          "score": 0,
+          "illustrative": true,
+          "scenario": "Surveyed students say their current deadline tracking works fine and they have no difficulty.",
+          "reason": "The evidence contradicts the claimed problem.",
+          "required_evidence": [
+            "ILLUSTRATIVE-RESEARCH-PLACEHOLDER"
+          ]
+        },
+        {
+          "score": 1,
+          "illustrative": true,
+          "scenario": "The idea rests on the founder's belief that students forget deadlines, with only a vague supporting remark.",
+          "reason": "The problem is asserted rather than evidenced.",
+          "required_evidence": [
+            "ILLUSTRATIVE-RESEARCH-PLACEHOLDER"
+          ]
+        },
+        {
+          "score": 2,
+          "illustrative": true,
+          "scenario": "One forum post mentions missed deadlines, with no information about the wider audience.",
+          "reason": "There is a faint, isolated indication of the problem.",
+          "required_evidence": [
+            "ILLUSTRATIVE-RESEARCH-PLACEHOLDER"
+          ]
+        },
+        {
+          "score": 3,
+          "illustrative": true,
+          "scenario": "A couple of sources describe students struggling to track deadlines, with no sign of how often.",
+          "reason": "Some credible evidence exists, but frequency and severity are unclear.",
+          "required_evidence": [
+            "ILLUSTRATIVE-RESEARCH-PLACEHOLDER"
+          ]
+        },
+        {
+          "score": 4,
+          "illustrative": true,
+          "scenario": "Multiple student interviews describe recurring difficulty tracking assignment deadlines.",
+          "reason": "Several independent accounts support a recurring problem.",
+          "required_evidence": [
+            "ILLUSTRATIVE-RESEARCH-PLACEHOLDER"
+          ]
+        },
+        {
+          "score": 5,
+          "illustrative": true,
+          "scenario": "Many independent sources consistently report frequent, costly missed deadlines across several settings.",
+          "reason": "Consistent evidence shows a frequent and significant problem.",
+          "required_evidence": [
+            "ILLUSTRATIVE-RESEARCH-PLACEHOLDER"
+          ]
+        }
+      ]
     },
-    "competition_differentiation": {
-      "description": "Evidence of existing alternatives and meaningful differentiation.",
+    "competition": {
+      "description": "How the evidence characterises the existing alternatives and market landscape, and how much room it leaves to enter. Higher means fewer or weaker alternatives and more room. It does not judge the idea's own distinction (see differentiation).",
       "anchors": {
-        "1": "No competitor research or differentiation.",
-        "2": "Few alternatives identified; proposed difference is unclear.",
-        "3": "Relevant alternatives identified with a plausible difference.",
-        "4": "Several alternatives compared and a clear differentiator supported.",
-        "5": "Thorough competitor comparison demonstrates a compelling, evidence-backed advantage."
+        "0": "Evidence shows a saturated landscape: strong, established alternatives already serve the same users well, with no evident room to enter.",
+        "1": "Several strong alternatives are evidenced and the opening for a new entrant is weak or doubtful.",
+        "2": "Alternatives are evidenced and the landscape is largely crowded; room to enter is narrow or unclear.",
+        "3": "Relevant alternatives are identified with mixed strength; some room to enter is evidenced.",
+        "4": "Several alternatives are compared and the evidence shows meaningful gaps or few direct competitors.",
+        "5": "Thorough landscape evidence shows few or weak direct competitors and clear room to enter."
       },
-      "worked_example": {
-        "scenario": "A competitor comparison identifies a specific unmet need in existing study planners.",
-        "illustrative_score": 4,
-        "reason": "The comparison identifies alternatives and a meaningful distinction.",
-        "required_evidence": ["RESEARCH-002"]
-      }
+      "worked_examples": [
+        {
+          "score": 0,
+          "illustrative": true,
+          "scenario": "Comparison data shows three dominant study planners that already cover every need of the target users.",
+          "reason": "The landscape is saturated with strong alternatives.",
+          "required_evidence": [
+            "ILLUSTRATIVE-RESEARCH-PLACEHOLDER"
+          ]
+        },
+        {
+          "score": 1,
+          "illustrative": true,
+          "scenario": "Several well-reviewed planners exist and the only noted gap is a minor, unconfirmed one.",
+          "reason": "Strong alternatives leave only a doubtful opening.",
+          "required_evidence": [
+            "ILLUSTRATIVE-RESEARCH-PLACEHOLDER"
+          ]
+        },
+        {
+          "score": 2,
+          "illustrative": true,
+          "scenario": "Many planners are listed and most serve the audience adequately, with one narrow underserved case.",
+          "reason": "The market is crowded with narrow room to enter.",
+          "required_evidence": [
+            "ILLUSTRATIVE-RESEARCH-PLACEHOLDER"
+          ]
+        },
+        {
+          "score": 3,
+          "illustrative": true,
+          "scenario": "A comparison lists a mix of strong and weak planners and a segment that is partly underserved.",
+          "reason": "Alternatives are mixed in strength and some room exists.",
+          "required_evidence": [
+            "ILLUSTRATIVE-RESEARCH-PLACEHOLDER"
+          ]
+        },
+        {
+          "score": 4,
+          "illustrative": true,
+          "scenario": "A comparison of five planners shows none support collaborative group deadlines.",
+          "reason": "Several alternatives were compared and a gap is evidenced.",
+          "required_evidence": [
+            "ILLUSTRATIVE-RESEARCH-PLACEHOLDER"
+          ]
+        },
+        {
+          "score": 5,
+          "illustrative": true,
+          "scenario": "A landscape review finds only one weak, outdated alternative for the target segment.",
+          "reason": "Few and weak competitors leave clear room to enter.",
+          "required_evidence": [
+            "ILLUSTRATIVE-RESEARCH-PLACEHOLDER"
+          ]
+        }
+      ]
+    },
+    "differentiation": {
+      "description": "How clearly the evidence shows the idea differs from the identified alternatives. Higher means a clearer, evidence-backed distinction that existing alternatives do not address. It does not judge how crowded the market is (see competition).",
+      "anchors": {
+        "0": "Evidence shows the idea is essentially a copy of an existing alternative, with no distinction.",
+        "1": "The proposed difference is vague or unsupported by evidence.",
+        "2": "A difference is proposed but it is unclear or minor compared with the alternatives.",
+        "3": "A plausible difference is supported by some evidence.",
+        "4": "A clear differentiator against specific alternatives is supported by evidence.",
+        "5": "A compelling, evidence-backed distinction addresses a need that existing alternatives do not."
+      },
+      "worked_examples": [
+        {
+          "score": 0,
+          "illustrative": true,
+          "scenario": "A side-by-side comparison shows the planned features are identical to an existing app.",
+          "reason": "The idea has no evidenced distinction.",
+          "required_evidence": [
+            "ILLUSTRATIVE-RESEARCH-PLACEHOLDER"
+          ]
+        },
+        {
+          "score": 1,
+          "illustrative": true,
+          "scenario": "The idea claims to be 'smarter' than other planners, with nothing backing the claim.",
+          "reason": "The difference is vague and unsupported.",
+          "required_evidence": [
+            "ILLUSTRATIVE-RESEARCH-PLACEHOLDER"
+          ]
+        },
+        {
+          "score": 2,
+          "illustrative": true,
+          "scenario": "The idea adds a colour theme to features competitors already have.",
+          "reason": "The difference is minor and does not address a need.",
+          "required_evidence": [
+            "ILLUSTRATIVE-RESEARCH-PLACEHOLDER"
+          ]
+        },
+        {
+          "score": 3,
+          "illustrative": true,
+          "scenario": "A user comment suggests an unmet need that the idea might plausibly cover.",
+          "reason": "A plausible difference has some support.",
+          "required_evidence": [
+            "ILLUSTRATIVE-RESEARCH-PLACEHOLDER"
+          ]
+        },
+        {
+          "score": 4,
+          "illustrative": true,
+          "scenario": "A competitor comparison shows two named planners lack the proposed group-sync feature.",
+          "reason": "A clear differentiator is evidenced against specific alternatives.",
+          "required_evidence": [
+            "ILLUSTRATIVE-RESEARCH-PLACEHOLDER"
+          ]
+        },
+        {
+          "score": 5,
+          "illustrative": true,
+          "scenario": "Comparison and user evidence together show an unmet need that no existing alternative addresses.",
+          "reason": "The distinction is compelling and well supported.",
+          "required_evidence": [
+            "ILLUSTRATIVE-RESEARCH-PLACEHOLDER"
+          ]
+        }
+      ]
     },
     "feasibility": {
       "description": "Evidence that the idea can be implemented with available skills, time and resources.",
       "anchors": {
+        "0": "Evidence shows the idea cannot be built with the student's available skills, time or resources.",
         "1": "Implementation appears unrealistic with available resources.",
         "2": "Major technical or resource barriers remain unresolved.",
         "3": "A basic implementation appears possible, but some constraints remain.",
         "4": "A realistic implementation plan fits the available skills and resources.",
         "5": "A validated implementation approach fits the constraints and has demonstrated feasibility."
       },
-      "worked_example": {
-        "scenario": "A student can build a basic web prototype using familiar technologies within the semester.",
-        "illustrative_score": 4,
-        "reason": "The proposed scope is compatible with demonstrated skills and available time.",
-        "required_evidence": ["PROFILE-001", "RESEARCH-003"]
-      }
+      "worked_examples": [
+        {
+          "score": 0,
+          "illustrative": true,
+          "scenario": "The idea requires large-scale GPU training while the student profile lists a laptop and ten weeks.",
+          "reason": "The evidence shows the build is impossible within the constraints.",
+          "required_evidence": [
+            "ILLUSTRATIVE-PROFILE-PLACEHOLDER",
+            "ILLUSTRATIVE-RESEARCH-PLACEHOLDER"
+          ]
+        },
+        {
+          "score": 1,
+          "illustrative": true,
+          "scenario": "The scope needs several unfamiliar technologies and far more hours than the student has.",
+          "reason": "The build looks unrealistic for this student.",
+          "required_evidence": [
+            "ILLUSTRATIVE-PROFILE-PLACEHOLDER",
+            "ILLUSTRATIVE-RESEARCH-PLACEHOLDER"
+          ]
+        },
+        {
+          "score": 2,
+          "illustrative": true,
+          "scenario": "The core feature is possible, but a required data source and a key skill are both unresolved.",
+          "reason": "Major barriers remain open.",
+          "required_evidence": [
+            "ILLUSTRATIVE-PROFILE-PLACEHOLDER",
+            "ILLUSTRATIVE-RESEARCH-PLACEHOLDER"
+          ]
+        },
+        {
+          "score": 3,
+          "illustrative": true,
+          "scenario": "A basic prototype looks possible, but time is tight and one integration is uncertain.",
+          "reason": "A basic build seems possible with constraints.",
+          "required_evidence": [
+            "ILLUSTRATIVE-PROFILE-PLACEHOLDER",
+            "ILLUSTRATIVE-RESEARCH-PLACEHOLDER"
+          ]
+        },
+        {
+          "score": 4,
+          "illustrative": true,
+          "scenario": "A student can build a basic web prototype using familiar technologies within the semester.",
+          "reason": "The scope fits demonstrated skills and available time.",
+          "required_evidence": [
+            "ILLUSTRATIVE-PROFILE-PLACEHOLDER",
+            "ILLUSTRATIVE-RESEARCH-PLACEHOLDER"
+          ]
+        },
+        {
+          "score": 5,
+          "illustrative": true,
+          "scenario": "A working spike of the riskiest component already exists and the remaining scope fits the schedule.",
+          "reason": "Feasibility has been demonstrated, not just planned.",
+          "required_evidence": [
+            "ILLUSTRATIVE-PROFILE-PLACEHOLDER",
+            "ILLUSTRATIVE-RESEARCH-PLACEHOLDER"
+          ]
+        }
+      ]
     },
     "risk": {
       "description": "How well technical, market, legal and operational risks are identified and mitigated. Higher scores mean better risk control.",
       "anchors": {
+        "0": "Evidence documents a severe risk (for example legal, privacy or safety) that the project neither addresses nor can plausibly mitigate.",
         "1": "Major risks are unknown or unmanaged.",
         "2": "Some risks are identified, but mitigation is weak.",
         "3": "Important risks are identified with partial mitigation plans.",
         "4": "Major risks have credible mitigation strategies.",
         "5": "Risks are systematically assessed and mitigations are supported by validation or testing."
       },
-      "worked_example": {
-        "scenario": "A project identifies privacy risks and documents data minimization and access controls.",
-        "illustrative_score": 4,
-        "reason": "A significant risk has a concrete mitigation strategy.",
-        "required_evidence": ["RESEARCH-004"]
-      }
+      "worked_examples": [
+        {
+          "score": 0,
+          "illustrative": true,
+          "scenario": "Evidence shows the idea requires collecting minors' personal data with no consent route.",
+          "reason": "A severe, evidenced legal risk has no plausible mitigation.",
+          "required_evidence": [
+            "ILLUSTRATIVE-RESEARCH-PLACEHOLDER"
+          ]
+        },
+        {
+          "score": 1,
+          "illustrative": true,
+          "scenario": "The project lists no risks even though it depends on a third-party platform that restricts such use.",
+          "reason": "Major risks are unrecognised and unmanaged.",
+          "required_evidence": [
+            "ILLUSTRATIVE-RESEARCH-PLACEHOLDER"
+          ]
+        },
+        {
+          "score": 2,
+          "illustrative": true,
+          "scenario": "The project notes a platform dependency but only plans to 'monitor it'.",
+          "reason": "Some risks are named but mitigation is weak.",
+          "required_evidence": [
+            "ILLUSTRATIVE-RESEARCH-PLACEHOLDER"
+          ]
+        },
+        {
+          "score": 3,
+          "illustrative": true,
+          "scenario": "Privacy and platform risks are listed, with a mitigation for one of them.",
+          "reason": "Important risks are identified with partial mitigation.",
+          "required_evidence": [
+            "ILLUSTRATIVE-RESEARCH-PLACEHOLDER"
+          ]
+        },
+        {
+          "score": 4,
+          "illustrative": true,
+          "scenario": "A project identifies privacy risks and documents data minimisation and access controls.",
+          "reason": "A significant risk has a concrete mitigation strategy.",
+          "required_evidence": [
+            "ILLUSTRATIVE-RESEARCH-PLACEHOLDER"
+          ]
+        },
+        {
+          "score": 5,
+          "illustrative": true,
+          "scenario": "A risk register is backed by a tested access-control setup and a reviewed data-handling policy.",
+          "reason": "Risks are systematically assessed and mitigations are validated.",
+          "required_evidence": [
+            "ILLUSTRATIVE-RESEARCH-PLACEHOLDER"
+          ]
+        }
+      ]
     },
-    "learning_value": {
-      "description": "How well the project supports the student's stated learning goals.",
+    "learning": {
+      "description": "How well the project supports the student's stated learning goals and can demonstrate the resulting skills as portfolio evidence. Learning and portfolio value are assessed together as one score. Requires student profile evidence.",
       "anchors": {
-        "1": "Little connection to the student's learning goals.",
-        "2": "Limited opportunity to practice relevant skills.",
-        "3": "Supports at least one stated learning goal.",
-        "4": "Strongly supports multiple relevant learning goals.",
-        "5": "Provides substantial, demonstrable progress toward important learning goals."
+        "0": "Student-profile evidence shows the project offers no relevant learning and no demonstrable output.",
+        "1": "Little connection to the student's learning goals, and an unclear deliverable with little demonstrable skill.",
+        "2": "Limited opportunity to practise relevant skills and limited demonstration of practical skills.",
+        "3": "Supports at least one stated learning goal, and a working project can demonstrate relevant skills.",
+        "4": "Strongly supports multiple relevant learning goals, and a polished, explainable project demonstrates multiple useful skills.",
+        "5": "Substantial, demonstrable progress toward important learning goals, and a substantial, validated project gives compelling evidence of technical ability and outcomes."
       },
-      "worked_example": {
-        "scenario": "A student wants to learn machine learning and the project includes a model-training component.",
-        "illustrative_score": 4,
-        "reason": "The project directly supports a stated learning goal.",
-        "required_evidence": ["PROFILE-001"]
-      }
-    },
-    "portfolio_value": {
-      "description": "How well the completed project can demonstrate useful skills and achievements.",
-      "anchors": {
-        "1": "Unclear deliverable with little demonstrable skill.",
-        "2": "Limited demonstration of practical skills.",
-        "3": "A working project can demonstrate relevant skills.",
-        "4": "A polished, explainable project demonstrates multiple useful skills.",
-        "5": "A substantial, validated project provides compelling evidence of technical ability and outcomes."
-      },
-      "worked_example": {
-        "scenario": "The planned project includes a working application, documented architecture and tested features.",
-        "illustrative_score": 4,
-        "reason": "The deliverables can demonstrate several practical skills.",
-        "required_evidence": ["PROFILE-001", "RESEARCH-005"]
-      }
+      "worked_examples": [
+        {
+          "score": 0,
+          "illustrative": true,
+          "scenario": "The student wants to learn machine learning, but the project is a static page with no technical content.",
+          "reason": "The project neither teaches the goal nor produces anything to show.",
+          "required_evidence": [
+            "ILLUSTRATIVE-PROFILE-PLACEHOLDER"
+          ]
+        },
+        {
+          "score": 1,
+          "illustrative": true,
+          "scenario": "The project barely touches the student's stated goals and has no clear deliverable.",
+          "reason": "Connection to goals and demonstrable output are both minimal.",
+          "required_evidence": [
+            "ILLUSTRATIVE-PROFILE-PLACEHOLDER"
+          ]
+        },
+        {
+          "score": 2,
+          "illustrative": true,
+          "scenario": "The project lets the student practise one minor skill and produces a thin demo.",
+          "reason": "Learning and demonstration are both limited.",
+          "required_evidence": [
+            "ILLUSTRATIVE-PROFILE-PLACEHOLDER"
+          ]
+        },
+        {
+          "score": 3,
+          "illustrative": true,
+          "scenario": "A student who wants to learn web development builds a working app that shows basic skills.",
+          "reason": "One stated goal is supported and the result can be shown.",
+          "required_evidence": [
+            "ILLUSTRATIVE-PROFILE-PLACEHOLDER"
+          ]
+        },
+        {
+          "score": 4,
+          "illustrative": true,
+          "scenario": "A student wants to learn machine learning and the project includes model training and a documented, tested app.",
+          "reason": "Several goals are supported and the deliverable shows multiple skills.",
+          "required_evidence": [
+            "ILLUSTRATIVE-PROFILE-PLACEHOLDER",
+            "ILLUSTRATIVE-RESEARCH-PLACEHOLDER"
+          ]
+        },
+        {
+          "score": 5,
+          "illustrative": true,
+          "scenario": "The project advances the student's main goals substantially and ends in a tested, documented, deployed system.",
+          "reason": "Progress is substantial and the output is compelling evidence of ability.",
+          "required_evidence": [
+            "ILLUSTRATIVE-PROFILE-PLACEHOLDER",
+            "ILLUSTRATIVE-RESEARCH-PLACEHOLDER"
+          ]
+        }
+      ]
     }
   },
   "rules": [
     "Every assigned score must cite valid evidence IDs.",
-    "Missing or insufficient evidence requires abstention.",
+    "Missing or insufficient evidence requires abstention (score null); 0 is a real score, not an abstention.",
+    "A score of 0 requires evidence that supports the lowest-quality assessment.",
     "Never invent evidence or evidence IDs.",
-    "Learning and portfolio scores require student profile evidence.",
-    "Scores must be integers from 1 to 5 when not abstaining.",
-    "Worked examples are illustrative and are not actual project evidence.",
+    "Learning scores require student profile evidence.",
+    "Scores must be numbers from 0 to 5 (decimals allowed) when not abstaining.",
+    "Between two anchors, use a decimal score; do not average different dimensions together.",
+    "Competition assesses the alternatives and market landscape; differentiation assesses the idea's evidence-backed distinction from them.",
+    "Worked examples are illustrative and are not actual project evidence; their evidence IDs are placeholders.",
     "Retrieval relevance scores must never be treated as idea-quality scores.",
     "Risk scores measure risk control: higher means better identification and mitigation."
   ]
