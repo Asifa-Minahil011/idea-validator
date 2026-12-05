@@ -1,0 +1,1423 @@
+{
+  "$defs": {
+    "ConfidenceFactors": {
+      "additionalProperties": false,
+      "properties": {
+        "dimension_weight": {
+          "title": "Dimension Weight",
+          "type": "number"
+        },
+        "dimensions_counted": {
+          "title": "Dimensions Counted",
+          "type": "integer"
+        },
+        "mean_dimension_confidence": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Mean Dimension Confidence"
+        },
+        "missing_inputs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Missing Inputs",
+          "type": "array"
+        },
+        "n_sources": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "N Sources"
+        },
+        "per_dimension": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Per Dimension",
+          "type": "object"
+        },
+        "source_factor": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Source Factor"
+        },
+        "source_weight": {
+          "title": "Source Weight",
+          "type": "number"
+        },
+        "sources_for_full_credit": {
+          "title": "Sources For Full Credit",
+          "type": "number"
+        }
+      },
+      "required": [
+        "mean_dimension_confidence",
+        "dimensions_counted",
+        "per_dimension",
+        "n_sources",
+        "source_factor",
+        "dimension_weight",
+        "source_weight",
+        "sources_for_full_credit",
+        "missing_inputs"
+      ],
+      "title": "ConfidenceFactors",
+      "type": "object"
+    },
+    "ConfidenceResult": {
+      "additionalProperties": false,
+      "properties": {
+        "explanation": {
+          "title": "Explanation",
+          "type": "string"
+        },
+        "factors": {
+          "$ref": "#/$defs/ConfidenceFactors"
+        },
+        "sufficient": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Sufficient"
+        },
+        "threshold": {
+          "title": "Threshold",
+          "type": "number"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        }
+      },
+      "required": [
+        "value",
+        "threshold",
+        "sufficient",
+        "factors",
+        "explanation"
+      ],
+      "title": "ConfidenceResult",
+      "type": "object"
+    },
+    "DimensionChange": {
+      "additionalProperties": false,
+      "properties": {
+        "dimension": {
+          "title": "Dimension",
+          "type": "string"
+        },
+        "from_score": {
+          "title": "From Score",
+          "type": "number"
+        },
+        "increase": {
+          "title": "Increase",
+          "type": "number"
+        },
+        "to_score": {
+          "title": "To Score",
+          "type": "number"
+        }
+      },
+      "required": [
+        "dimension",
+        "from_score",
+        "to_score",
+        "increase"
+      ],
+      "title": "DimensionChange",
+      "type": "object"
+    },
+    "DimensionResult": {
+      "additionalProperties": false,
+      "properties": {
+        "confidence": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Confidence"
+        },
+        "dimension": {
+          "title": "Dimension",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "score": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Score"
+        },
+        "status": {
+          "enum": [
+            "scored",
+            "missing",
+            "abstained_no_evidence"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "weight": {
+          "title": "Weight",
+          "type": "number"
+        },
+        "weighted_contribution": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Weighted Contribution"
+        }
+      },
+      "required": [
+        "dimension",
+        "label",
+        "status",
+        "score",
+        "confidence",
+        "evidence_ids",
+        "weight",
+        "weighted_contribution"
+      ],
+      "title": "DimensionResult",
+      "type": "object"
+    },
+    "DuplicateProduct": {
+      "additionalProperties": false,
+      "description": "An existing product with the same core features for the same user.",
+      "properties": {
+        "evidence_ids": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "product": {
+          "minLength": 1,
+          "title": "Product",
+          "type": "string"
+        }
+      },
+      "required": [
+        "product"
+      ],
+      "title": "DuplicateProduct",
+      "type": "object"
+    },
+    "EvidenceInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_ids": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "n_platforms": {
+          "minimum": 0,
+          "title": "N Platforms",
+          "type": "integer"
+        },
+        "n_sources": {
+          "minimum": 0,
+          "title": "N Sources",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "n_sources",
+        "n_platforms"
+      ],
+      "title": "EvidenceInfo",
+      "type": "object"
+    },
+    "EvidenceReference": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_id": {
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "used_by": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Used By",
+          "type": "array"
+        }
+      },
+      "required": [
+        "evidence_id",
+        "used_by"
+      ],
+      "title": "EvidenceReference",
+      "type": "object"
+    },
+    "FeasibilityInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "available_hours": {
+          "minimum": 0.0,
+          "title": "Available Hours",
+          "type": "number"
+        },
+        "estimated_hours": {
+          "minimum": 0.0,
+          "title": "Estimated Hours",
+          "type": "number"
+        },
+        "evidence_ids": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "estimated_hours",
+        "available_hours"
+      ],
+      "title": "FeasibilityInfo",
+      "type": "object"
+    },
+    "GateResult": {
+      "additionalProperties": false,
+      "properties": {
+        "decisive": {
+          "title": "Decisive",
+          "type": "boolean"
+        },
+        "details": {
+          "title": "Details",
+          "type": "object"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "gate": {
+          "enum": [
+            "evidence",
+            "feasibility",
+            "risk",
+            "duplicate"
+          ],
+          "title": "Gate",
+          "type": "string"
+        },
+        "order": {
+          "title": "Order",
+          "type": "integer"
+        },
+        "passed": {
+          "title": "Passed",
+          "type": "boolean"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "pass",
+            "fail",
+            "unknown"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "verdict_if_failed": {
+          "enum": [
+            "GO",
+            "PIVOT",
+            "NO-GO",
+            "INSUFFICIENT_EVIDENCE"
+          ],
+          "title": "Verdict If Failed",
+          "type": "string"
+        }
+      },
+      "required": [
+        "gate",
+        "order",
+        "status",
+        "passed",
+        "decisive",
+        "verdict_if_failed",
+        "reason",
+        "evidence_ids",
+        "details"
+      ],
+      "title": "GateResult",
+      "type": "object"
+    },
+    "RiskBlocker": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Category"
+        },
+        "description": {
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "description"
+      ],
+      "title": "RiskBlocker",
+      "type": "object"
+    },
+    "ScoreChange": {
+      "additionalProperties": false,
+      "properties": {
+        "confidence": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Confidence"
+        },
+        "evidence_ids": {
+          "anyOf": [
+            {
+              "items": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Ids"
+        },
+        "score": {
+          "maximum": 5.0,
+          "minimum": 0.0,
+          "title": "Score",
+          "type": "number"
+        }
+      },
+      "required": [
+        "score"
+      ],
+      "title": "ScoreChange",
+      "type": "object"
+    },
+    "ScoreInput": {
+      "additionalProperties": false,
+      "description": "One dimension score from a scorer (Guide Sec. 2.2).",
+      "properties": {
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "evidence_ids": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "score": {
+          "maximum": 5.0,
+          "minimum": 0.0,
+          "title": "Score",
+          "type": "number"
+        }
+      },
+      "required": [
+        "score",
+        "confidence"
+      ],
+      "title": "ScoreInput",
+      "type": "object"
+    },
+    "ScoresInput": {
+      "additionalProperties": false,
+      "description": "The six dimension scores. `null`/absent means the scorer abstained.",
+      "properties": {
+        "competition": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ScoreInput"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "demand_pain": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ScoreInput"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "differentiation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ScoreInput"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "feasibility": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ScoreInput"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "learning": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ScoreInput"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "risk": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ScoreInput"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "ScoresInput",
+      "type": "object"
+    },
+    "SensitivityResult": {
+      "additionalProperties": false,
+      "properties": {
+        "baseline_score": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Baseline Score"
+        },
+        "baseline_verdict": {
+          "enum": [
+            "GO",
+            "PIVOT",
+            "NO-GO",
+            "INSUFFICIENT_EVIDENCE"
+          ],
+          "title": "Baseline Verdict",
+          "type": "string"
+        },
+        "explanation": {
+          "title": "Explanation",
+          "type": "string"
+        },
+        "flipped": {
+          "title": "Flipped",
+          "type": "integer"
+        },
+        "results": {
+          "items": {
+            "$ref": "#/$defs/SensitivityRun"
+          },
+          "title": "Results",
+          "type": "array"
+        },
+        "runs": {
+          "title": "Runs",
+          "type": "integer"
+        },
+        "skipped": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Skipped",
+          "type": "array"
+        },
+        "status": {
+          "enum": [
+            "STABLE",
+            "BORDERLINE"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "baseline_score",
+        "baseline_verdict",
+        "runs",
+        "flipped",
+        "results",
+        "skipped",
+        "explanation"
+      ],
+      "title": "SensitivityResult",
+      "type": "object"
+    },
+    "SensitivityRun": {
+      "additionalProperties": false,
+      "properties": {
+        "dimension": {
+          "title": "Dimension",
+          "type": "string"
+        },
+        "direction": {
+          "enum": [
+            "up",
+            "down"
+          ],
+          "title": "Direction",
+          "type": "string"
+        },
+        "flipped": {
+          "title": "Flipped",
+          "type": "boolean"
+        },
+        "kind": {
+          "enum": [
+            "weight",
+            "score"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "new_value": {
+          "title": "New Value",
+          "type": "number"
+        },
+        "old_value": {
+          "title": "Old Value",
+          "type": "number"
+        },
+        "verdict": {
+          "enum": [
+            "GO",
+            "PIVOT",
+            "NO-GO",
+            "INSUFFICIENT_EVIDENCE"
+          ],
+          "title": "Verdict",
+          "type": "string"
+        },
+        "weighted_score": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Weighted Score"
+        }
+      },
+      "required": [
+        "kind",
+        "dimension",
+        "direction",
+        "old_value",
+        "new_value",
+        "weighted_score",
+        "verdict",
+        "flipped"
+      ],
+      "title": "SensitivityRun",
+      "type": "object"
+    },
+    "VerdictRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "duplicates": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/DuplicateProduct"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Duplicates"
+        },
+        "evidence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EvidenceInfo"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "feasibility": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FeasibilityInfo"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "goal": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Goal preset name from the config.",
+          "title": "Goal"
+        },
+        "idea_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Idea Id"
+        },
+        "include_suggestions": {
+          "default": false,
+          "title": "Include Suggestions",
+          "type": "boolean"
+        },
+        "risk_blockers": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/RiskBlocker"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Risk Blockers"
+        },
+        "run_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Run Id"
+        },
+        "scores": {
+          "$ref": "#/$defs/ScoresInput"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Version"
+        },
+        "weights": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "minimum": 0.0,
+                "type": "number"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional custom weights (six dimensions, sum 100).",
+          "title": "Weights"
+        }
+      },
+      "required": [
+        "scores"
+      ],
+      "title": "VerdictRequest",
+      "type": "object"
+    },
+    "VerdictResponse": {
+      "additionalProperties": false,
+      "properties": {
+        "confidence": {
+          "$ref": "#/$defs/ConfidenceResult"
+        },
+        "config_version": {
+          "title": "Config Version",
+          "type": "string"
+        },
+        "decisive_gate": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Decisive Gate"
+        },
+        "engine_version": {
+          "title": "Engine Version",
+          "type": "string"
+        },
+        "evidence_references": {
+          "items": {
+            "$ref": "#/$defs/EvidenceReference"
+          },
+          "title": "Evidence References",
+          "type": "array"
+        },
+        "explanation": {
+          "title": "Explanation",
+          "type": "string"
+        },
+        "floor_breaches": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Floor Breaches",
+          "type": "array"
+        },
+        "floors": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Floors",
+          "type": "object"
+        },
+        "gate_summary": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Gate Summary",
+          "type": "object"
+        },
+        "gates": {
+          "items": {
+            "$ref": "#/$defs/GateResult"
+          },
+          "title": "Gates",
+          "type": "array"
+        },
+        "goal": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Goal"
+        },
+        "idea_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Idea Id"
+        },
+        "reasons": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Reasons",
+          "type": "array"
+        },
+        "run_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Run Id"
+        },
+        "scores": {
+          "items": {
+            "$ref": "#/$defs/DimensionResult"
+          },
+          "title": "Scores",
+          "type": "array"
+        },
+        "sensitivity": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SensitivityResult"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "stability": {
+          "anyOf": [
+            {
+              "enum": [
+                "STABLE",
+                "BORDERLINE"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Stability"
+        },
+        "thresholds": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Thresholds",
+          "type": "object"
+        },
+        "verdict": {
+          "enum": [
+            "GO",
+            "PIVOT",
+            "NO-GO",
+            "INSUFFICIENT_EVIDENCE"
+          ],
+          "title": "Verdict",
+          "type": "string"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Version"
+        },
+        "weakest_dimension": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Weakest Dimension"
+        },
+        "weighted_score": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Weighted Score"
+        },
+        "weights": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Weights",
+          "type": "object"
+        },
+        "weights_source": {
+          "title": "Weights Source",
+          "type": "string"
+        },
+        "what_would_make_go": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/WhatWouldMakeGo"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "idea_id",
+        "version",
+        "run_id",
+        "verdict",
+        "weighted_score",
+        "scores",
+        "weakest_dimension",
+        "floor_breaches",
+        "gates",
+        "gate_summary",
+        "decisive_gate",
+        "confidence",
+        "stability",
+        "sensitivity",
+        "evidence_references",
+        "goal",
+        "weights",
+        "weights_source",
+        "thresholds",
+        "floors",
+        "config_version",
+        "engine_version",
+        "reasons",
+        "explanation",
+        "what_would_make_go"
+      ],
+      "title": "VerdictResponse",
+      "type": "object"
+    },
+    "WhatIfOption": {
+      "additionalProperties": false,
+      "properties": {
+        "change": {
+          "title": "Change",
+          "type": "string"
+        },
+        "changes": {
+          "items": {
+            "$ref": "#/$defs/DimensionChange"
+          },
+          "title": "Changes",
+          "type": "array"
+        },
+        "new_score": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "New Score"
+        },
+        "new_stability": {
+          "anyOf": [
+            {
+              "enum": [
+                "STABLE",
+                "BORDERLINE"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "New Stability"
+        },
+        "new_verdict": {
+          "enum": [
+            "GO",
+            "PIVOT",
+            "NO-GO",
+            "INSUFFICIENT_EVIDENCE"
+          ],
+          "title": "New Verdict",
+          "type": "string"
+        },
+        "total_increase": {
+          "title": "Total Increase",
+          "type": "number"
+        }
+      },
+      "required": [
+        "change",
+        "changes",
+        "total_increase",
+        "new_score",
+        "new_verdict",
+        "new_stability"
+      ],
+      "title": "WhatIfOption",
+      "type": "object"
+    },
+    "WhatIfRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "changes": {
+          "additionalProperties": {
+            "$ref": "#/$defs/ScoreChange"
+          },
+          "title": "Changes",
+          "type": "object"
+        },
+        "require_stable": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Suggestions only: also require a STABLE GO. null = automatic.",
+          "title": "Require Stable"
+        },
+        "verdict_input": {
+          "$ref": "#/$defs/VerdictRequest"
+        }
+      },
+      "required": [
+        "verdict_input"
+      ],
+      "title": "WhatIfRequest",
+      "type": "object"
+    },
+    "WhatIfResponse": {
+      "additionalProperties": false,
+      "properties": {
+        "changes_applied": {
+          "items": {
+            "$ref": "#/$defs/DimensionChange"
+          },
+          "title": "Changes Applied",
+          "type": "array"
+        },
+        "config_version": {
+          "title": "Config Version",
+          "type": "string"
+        },
+        "explanation": {
+          "title": "Explanation",
+          "type": "string"
+        },
+        "modified": {
+          "$ref": "#/$defs/VerdictResponse"
+        },
+        "modified_gates": {
+          "items": {
+            "$ref": "#/$defs/GateResult"
+          },
+          "title": "Modified Gates",
+          "type": "array"
+        },
+        "modified_scores": {
+          "items": {
+            "$ref": "#/$defs/DimensionResult"
+          },
+          "title": "Modified Scores",
+          "type": "array"
+        },
+        "modified_weighted_score": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Modified Weighted Score"
+        },
+        "new_stability": {
+          "anyOf": [
+            {
+              "enum": [
+                "STABLE",
+                "BORDERLINE"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "New Stability"
+        },
+        "new_verdict": {
+          "enum": [
+            "GO",
+            "PIVOT",
+            "NO-GO",
+            "INSUFFICIENT_EVIDENCE"
+          ],
+          "title": "New Verdict",
+          "type": "string"
+        },
+        "original_stability": {
+          "anyOf": [
+            {
+              "enum": [
+                "STABLE",
+                "BORDERLINE"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Original Stability"
+        },
+        "original_verdict": {
+          "enum": [
+            "GO",
+            "PIVOT",
+            "NO-GO",
+            "INSUFFICIENT_EVIDENCE"
+          ],
+          "title": "Original Verdict",
+          "type": "string"
+        },
+        "original_weighted_score": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Original Weighted Score"
+        },
+        "reaches_go": {
+          "title": "Reaches Go",
+          "type": "boolean"
+        },
+        "suggestion": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/WhatWouldMakeGo"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "verdict_changed": {
+          "title": "Verdict Changed",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "original_verdict",
+        "original_weighted_score",
+        "original_stability",
+        "changes_applied",
+        "modified_scores",
+        "modified_weighted_score",
+        "modified_gates",
+        "new_verdict",
+        "new_stability",
+        "verdict_changed",
+        "reaches_go",
+        "modified",
+        "suggestion",
+        "config_version",
+        "explanation"
+      ],
+      "title": "WhatIfResponse",
+      "type": "object"
+    },
+    "WhatWouldMakeGo": {
+      "additionalProperties": false,
+      "properties": {
+        "achievable": {
+          "title": "Achievable",
+          "type": "boolean"
+        },
+        "already_satisfied": {
+          "title": "Already Satisfied",
+          "type": "boolean"
+        },
+        "blockers": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Blockers",
+          "type": "array"
+        },
+        "explanation": {
+          "title": "Explanation",
+          "type": "string"
+        },
+        "options": {
+          "items": {
+            "$ref": "#/$defs/WhatIfOption"
+          },
+          "title": "Options",
+          "type": "array"
+        },
+        "target": {
+          "enum": [
+            "GO",
+            "STABLE_GO"
+          ],
+          "title": "Target",
+          "type": "string"
+        }
+      },
+      "required": [
+        "achievable",
+        "already_satisfied",
+        "target",
+        "options",
+        "blockers",
+        "explanation"
+      ],
+      "title": "WhatWouldMakeGo",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "M11 Verdict Engine schemas"
+}

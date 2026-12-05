@@ -1,0 +1,60 @@
+# M11 Verdict Engine configuration.
+#
+# Provenance tags used below:
+#   [course]      starting value stated in Semester_Project_Description.pdf (Sec. 5.2/5.3) or the Guide.
+#                 It is a *starting* value the team must tune (Guide Sec. 10), NOT a team-approved final value.
+#   [PROVISIONAL] not given in the project documents. Chosen only so the engine can run. Change freely.
+# In Kubernetes this file is mounted from the `verdict-config` ConfigMap (VERDICT_CONFIG env var).
+
+config_version: "verdict-config@v1-provisional"
+status: provisional   # nothing here is team-approved until tuned on the labelled set
+
+# [course] Sec. 5.3 starting presets. Each preset must sum to 100.
+goal_presets:
+  startup:        { demand_pain: 25, competition: 20, differentiation: 20, feasibility: 15, risk: 15, learning: 5 }
+  portfolio:      { demand_pain: 15, competition: 15, differentiation: 15, feasibility: 25, risk: 10, learning: 20 }
+  course_project: { demand_pain: 10, competition: 10, differentiation: 15, feasibility: 35, risk: 10, learning: 20 }
+
+# [course] Sec. 5.3: T_go 70, T_no 50.
+thresholds:
+  t_go: 70
+  t_no: 50
+
+# [course] Sec. 5.3: floor 1.5 on the first five dimensions. `null` = no floor (learning).
+floors:
+  demand_pain: 1.5
+  competition: 1.5
+  differentiation: 1.5
+  feasibility: 1.5
+  risk: 1.5
+  learning: null
+
+evidence_gate:
+  min_sources: 3            # [course] Sec. 5.2
+  min_platforms: 2          # [course] Sec. 5.2
+  require_evidence_ids: true  # [course] Sec. 4 (M9): a score without evidence ids is an abstention. Also needs >=1 id for the gate.
+
+feasibility_gate:
+  hours_fit_ratio: 1.0      # [PROVISIONAL] gate passes when estimated_hours <= available_hours * ratio. Docs only say "fits".
+
+duplicate_gate:
+  min_differentiation_to_override: 3.0   # [course] Sec. 5.2: "unless Differentiation is 3 or more"
+
+confidence:                 # [course] Sec. 5.3: 0.7 x mean dimension confidence + 0.3 x min(1, sources / 5)
+  dimension_weight: 0.7
+  source_weight: 0.3
+  sources_for_full_credit: 5
+  min_confidence: 0.5       # [course] below this -> INSUFFICIENT_EVIDENCE
+
+sensitivity:
+  weight_delta: 0.2         # [course] Sec. 5.3: each weight +/-20%, difference shared among the others proportionally
+  score_delta: 1.0          # [course] Sec. 5.3: one point
+  score_target: weakest     # [PROVISIONAL] "weakest" = lowest score (task brief, and gives the Guide's 14 runs). Course text says "least confident"; set `least_confident` for that.
+  max_flips_for_stable: 0   # [course] "If any run changes the verdict ... BORDERLINE"
+
+what_if:
+  step: 0.5                 # [PROVISIONAL] granularity of proposed score increases
+  max_changed_dimensions: 2 # [PROVISIONAL] search limit (1-3); keeps proposals concrete and the search small
+  max_options: 3            # [PROVISIONAL] number of alternatives returned
+
+score_decimals: 2           # [PROVISIONAL] weighted score is rounded to this many decimals before any comparison
