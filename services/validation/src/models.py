@@ -2,7 +2,6 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, Field, field_validator, model_validator
 
-
 # Must match the M11 Verdict Engine's six dimensions exactly (names and order).
 Dimension = Literal[
     "demand_pain",

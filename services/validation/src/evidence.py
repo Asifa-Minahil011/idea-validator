@@ -2,7 +2,6 @@ from math import isfinite
 
 from .models import EvidenceItem, ScoreResult
 
-
 STUDENT_DIMENSIONS = {"learning"}
 
 

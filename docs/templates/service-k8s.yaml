@@ -1,0 +1,40 @@
+# Template for A and B. Replace NAME, IMAGE_TAG and the config values.
+# sed 's/NAME/verdict/g; s/IMAGE_TAG/abc1234/g' docs/templates/service-k8s.yaml > k8s/verdict.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: NAME
+  namespace: idea-validator
+spec:
+  replicas: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: { maxUnavailable: 0, maxSurge: 1 }
+  selector:
+    matchLabels: { app: NAME }
+  template:
+    metadata:
+      labels: { app: NAME }          # add `egress: internet` ONLY on the tool layer (M5)
+    spec:
+      securityContext: { runAsNonRoot: true }
+      containers:
+        - name: NAME
+          image: registry.local/NAME:IMAGE_TAG
+          ports: [{ containerPort: 8000 }]
+          envFrom:
+            - configMapRef: { name: platform-config }
+            - secretRef: { name: platform-secrets }
+          readinessProbe: { httpGet: { path: /ready, port: 8000 }, periodSeconds: 5 }
+          livenessProbe: { httpGet: { path: /health, port: 8000 }, initialDelaySeconds: 10, periodSeconds: 10 }
+          resources:               # replace with numbers from `kubectl top pods`
+            requests: { cpu: 100m, memory: 128Mi }
+            limits: { cpu: 500m, memory: 256Mi }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: NAME
+  namespace: idea-validator
+spec:
+  selector: { app: NAME }
+  ports: [{ port: 8000, targetPort: 8000 }]
