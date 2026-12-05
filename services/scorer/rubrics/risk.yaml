@@ -1,0 +1,10 @@
+version: '2.0'
+anchors:
+  '0': Evidence documents a severe risk (for example legal, privacy or safety) that
+    the project neither addresses nor can plausibly mitigate.
+  '1': Major risks are unknown or unmanaged.
+  '2': Some risks are identified, but mitigation is weak.
+  '3': Important risks are identified with partial mitigation plans.
+  '4': Major risks have credible mitigation strategies.
+  '5': Risks are systematically assessed and mitigations are supported by validation
+    or testing.
