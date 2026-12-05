@@ -57,7 +57,7 @@ Numbers marked `[course]` in the YAML are the *starting values* from the course 
 - Docs say sensitivity moves the "least confident" score; the brief says "weakest". Default is lowest score (matches the Guide's 14 runs); switch with `score_target`.
 - Verdict wire value is `INSUFFICIENT_EVIDENCE` (Guide Sec. 2.3).
 - Worked example (Sec. 5.4) read as: 70.5 GO -> feasibility weight -20% gives 69.87 (PIVOT, so the card says GO, BORDERLINE) -> Competition 2.0 -> 3.0 gives 73.5 (73.07 under the same weight change) = stable GO. With the +/-1 weakest-score run the baseline is BORDERLINE for further reasons (4 of 14 runs flip). Tested in `test_worked_example_70_5_to_69_9_to_73_5`.
-- Gate inputs (hours, blockers, duplicates) are not specified in the docs; they are explicit request fields. Hours: use `hours_per_week x weeks_available` for `available_hours`.
+- Gate inputs (hours, blockers, duplicates) are not specified in the docs; they are explicit request fields. Hours: `available_hours` = `hours_per_week x weeks_available x team_size` (`hours_per_week` is per person, as in M8's `HoursReport.capacity_total`). M11 applies its own `hours_fit_ratio` (default 1.0); M8's `usable` already includes M8's 0.8 margin, so pass `capacity_total` to avoid applying a margin twice. Unconfirmed with M3.
 - Floor breach with a score below T_no is `NO-GO` (follows Figure 4); the text alone could read as PIVOT.
 
 ## Integration (Person C)

@@ -1,4 +1,5 @@
 import json
+import os
 from math import isfinite
 from pathlib import Path
 from typing import Any
@@ -6,11 +7,27 @@ from typing import Any
 from .scorers import DIMENSIONS
 
 
-DEFAULT_RUBRIC_PATH = (
-    Path(__file__).resolve().parents[3]
-    / "rubrics"
-    / "validation_rubrics.json"
+# Find the repository root in local development. In Docker, the repository
+# root is not included, so fall back to /app where the rubric is mounted.
+_SOURCE_PATH = Path(__file__).resolve()
+_REPO_ROOT = next(
+    (
+        parent
+        for parent in _SOURCE_PATH.parents
+        if (parent / "rubrics" / "validation_rubrics.json").is_file()
+    ),
+    Path("/app"),
 )
+
+DEFAULT_RUBRIC_PATH = (
+    _REPO_ROOT / "rubrics" / "validation_rubrics.json"
+)
+
+
+def default_rubric_path() -> Path:
+    """VALIDATION_RUBRICS env var (container/ConfigMap mount), else the repo's rubrics file."""
+    env = os.environ.get("VALIDATION_RUBRICS")
+    return Path(env) if env else DEFAULT_RUBRIC_PATH
 
 
 def validate_rubrics(data: dict[str, Any]) -> dict[str, Any]:
@@ -137,7 +154,7 @@ def validate_rubrics(data: dict[str, Any]) -> dict[str, Any]:
 
 def load_rubrics(path: str | Path | None = None) -> dict[str, Any]:
     """Load and validate the project's scoring rubrics."""
-    rubric_path = Path(path) if path is not None else DEFAULT_RUBRIC_PATH
+    rubric_path = Path(path) if path is not None else default_rubric_path()
 
     with rubric_path.open(encoding="utf-8") as file:
         data = json.load(file)

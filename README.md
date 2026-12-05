@@ -1,1 +1,122 @@
 # idea-validator
+
+Course project (CS4032 Software Construction and Development): an interactive multi-agent system that
+helps a student choose a project. **Discover** proposes ideas that fit a student profile; **Validate**
+scores an idea on six dimensions with evidence and returns a verdict (GO / PIVOT / NO-GO /
+INSUFFICIENT_EVIDENCE) decided by deterministic code, never by a language model.
+
+> **Status:** Person B modules M8, M9 and M11 are implemented, with M3 orchestrating their pipeline.
+> M8 uses mock agents and M9 currently abstains without a real evaluator. See
+> `docs/person_b_completion.md` for verified functionality, tests and remaining limitations.
+
+## Repository layout
+
+| Path | Contents |
+|---|---|
+| `services/tools/` | M5 tool layer: `POST /fetch` with allow-list, robots.txt, cache, sanitiser |
+| `services/orchestrator/` | **M3** FastAPI orchestrator connecting M8, M9 and M11 |\n| `services/idea_generator/` | **M8** Idea Generator (debate of three agents; **mock agents, no LLM yet**) |
+| `services/validation/` | **M9** Validation Agents (rubric-driven scorers, library + health/ready shell) |
+| `services/verdict/` | **M11** Verdict Engine (gates, weights, thresholds, confidence, sensitivity, what-if) |
+| `config/verdict.yaml` | M11 weights, thresholds, floors, confidence parameters (mostly provisional) |
+| `rubrics/validation_rubrics.json` | M9 versioned rubric: six dimensions, anchors 0-5, worked examples |
+| `schemas/verdict.schema.json` | JSON Schema generated from the M11 models |
+| `tests/contract/` | Cross-service checks for M8 / M9 / M11 (run from the repo root) |
+| `docs/` | `ai-usage-log.md`, `decisions/`, `person_b_completion.md` |
+| `k8s/`, `jobs/`, `eval/` | placeholders |
+
+The six scoring dimensions, identical in M9 and M11: `demand_pain`, `competition`, `differentiation`,
+`feasibility`, `risk`, `learning` (learning = learning and portfolio value, one score). Scores are
+numbers 0-5; `null` means the scorer abstained.
+
+## Person B modules
+
+* **M8 Idea Generator** (`services/idea_generator`): Ideator, Gap Analyst and Skeptic debate for at most
+  3 rounds; code checks (evidence ids, hours, compute, duplicates) override the agents. **The agents are
+  deterministic mocks**; responses carry `mock_agents: true`. Stateless. Details: its README.
+* **M9 Validation Agents** (`services/validation`): scorers for the six dimensions. With no evaluator
+  connected they **abstain** (score `null`); they never invent scores or evidence ids. An evaluator is
+  any callable returning a `ScoreResult`. `to_m11_scores()` projects results to the M11 `scores` object.
+  Only `/health` and `/ready` are served over HTTP; there is no scoring endpoint yet.
+* **M11 Verdict Engine** (`services/verdict`): plain code, no LLM. Four ordered gates (evidence,
+  feasibility, risk, duplicate), weighted score, confidence, sensitivity (STABLE/BORDERLINE) and what-if.
+  Details and request examples: its README.
+
+## Install and test (one service at a time)
+
+Every service has a top-level package named `src`, so run each service's tests separately. Python 3.12.
+Run M3 tests from the repository root with `PYTHONPATH` set as shown below.
+
+```bash
+python -m venv .venv && source .venv/bin/activate
+for s in tools validation verdict idea_generator; do pip install -r services/$s/requirements-dev.txt; done
+pip install -r services/orchestrator/requirements.txt
+
+(cd services/tools          && python -m pytest -q)
+(cd services/validation     && python -m pytest -q)
+(cd services/verdict        && python -m pytest -q)
+(cd services/idea_generator && python -m pytest -q)
+PYTHONPATH="$PWD" python -m pytest -q services/orchestrator/tests
+PYTHONPATH="$PWD" python -m pytest -q tests/contract
+```
+Verdict also has `ruff check .` and `mypy src` (see its README). No test needs network, Redis, Postgres or an LLM.
+
+## Run a service
+
+M3 orchestrator (run from the repository root):
+
+```bash
+uvicorn services.orchestrator.src.main:app --host 0.0.0.0 --port 8000
+```
+
+
+```bash
+cd services/idea_generator && uvicorn src.main:app --port 8000
+cd services/verdict        && uvicorn src.main:app --port 8000     # reads ../../config/verdict.yaml
+cd services/validation     && uvicorn src.main:app --port 8000     # reads ../../rubrics/validation_rubrics.json
+cd services/tools          && uvicorn src.main:app --port 8000
+```
+
+## Endpoints
+
+| Service | Endpoints |
+|---|---|
+| orchestrator (M3) | `GET /health`, `POST /validate` |\n| tools (M5) | `GET /health`, `GET /ready`, `POST /fetch` |
+| idea_generator (M8) | `GET /health`, `GET /ready`, `POST /generate` |
+| validation (M9) | `GET /health`, `GET /ready` (503 if the rubric file cannot be loaded) |
+| verdict (M11) | `GET /health`, `GET /ready`, `POST /verdict`, `POST /whatif` |
+
+## Docker
+
+One image per service, build context = the service folder:
+
+```bash
+docker build -t idea-generator:dev services/idea_generator
+docker build -t verdict:dev        services/verdict
+docker build -t validation:dev     services/validation
+docker build -t tools:dev          services/tools
+
+docker run --rm -p 8000:8000 idea-generator:dev
+docker run --rm -p 8000:8000 -v "$PWD/config/verdict.yaml:/app/config/verdict.yaml:ro" verdict:dev
+docker run --rm -p 8000:8000 -v "$PWD/rubrics/validation_rubrics.json:/app/rubrics/validation_rubrics.json:ro" validation:dev
+curl localhost:8000/health && curl localhost:8000/ready
+```
+The M11 config and the M9 rubric live outside the service build contexts, so they are **mounted**, not
+baked in (in Kubernetes: ConfigMaps). Without the config mount, the verdict container exits at startup
+by design; without the rubric mount, validation stays alive but `/ready` returns 503.
+**Verification note:** M3, M8 and M11 Docker integration was previously exercised locally. The new M9 Dockerfile still needs its own image build and container verification. See `docs/person_b_completion.md`.
+
+## Environment
+
+See `.env.example`. `VERDICT_CONFIG` (M11 config path), `VALIDATION_RUBRICS` (M9 rubric path),
+`M8_AGENT_MODE` (only `mock` exists), `TOOLS_URL`, `GITHUB_TOKEN`, `PRODUCTHUNT_TOKEN`,
+`POSTGRES_PASSWORD`. Never commit real keys.
+
+## Current limitations
+
+* M8 agents are mocks; no LLM is connected. M9 has no evaluator, so it only abstains until M10 or a
+  hosted model is wired in.
+* M3 connects M8 generation, M9 evidence-grounded scoring and M11 verdict evaluation. M9 has no real evaluator yet, so scores abstain until one is integrated.
+* The gateway/UI, knowledge base (M6/M7), student-profile service and other team modules remain outside this completed Person B pipeline.
+* M11 numbers marked `[PROVISIONAL]` in `config/verdict.yaml` are not team-approved; the others are the
+  course starting values and still need tuning on a labelled set.
+* Docker images, Kubernetes manifests and CI workflows for these services are untested/absent.
