@@ -20,6 +20,8 @@ def parse_valid(text: str, valid_ids: set[str]) -> RawScore | None:
         return None
     if not set(raw.evidence_ids) <= valid_ids:      # fake evidence ids are rejected
         return None
+    if valid_ids and not raw.evidence_ids:          # evidence existed but none was cited
+        return None
     return raw
 
 

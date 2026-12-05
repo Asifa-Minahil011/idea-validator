@@ -52,3 +52,7 @@ def test_both_models_fail_gives_502(monkeypatch):
 
 def test_out_of_range_score_is_rejected():
     assert backends.parse_valid('{"score": 9, "confidence": 0.5, "evidence_ids": [], "reason": "x"}', set()) is None
+
+
+def test_no_citation_when_evidence_exists_is_rejected():
+    assert backends.parse_valid('{"score": 2, "confidence": 0.5, "evidence_ids": [], "reason": "x"}', {"c1#c0"}) is None
