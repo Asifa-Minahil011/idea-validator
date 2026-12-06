@@ -51,7 +51,7 @@ jobs:
             ruff check services jobs eval || exit 1
             for d in services/*/; do
               if ls "$d"src/*.py >/dev/null 2>&1; then
-                (cd "$d" && mypy src --ignore-missing-imports) || exit 1
+                (cd "$d" && { [ "$d" != "services/verdict/" ] || pip install -q -r requirements.txt; } && mypy src --ignore-missing-imports) || exit 1
               fi
             done
           else
