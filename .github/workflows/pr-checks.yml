@@ -98,7 +98,9 @@ jobs:
           for df in services/*/Dockerfile; do
             svc=$(basename "$(dirname "$df")")
             echo "::group::$svc"
-            docker build -t "$svc:${{ github.sha }}" "services/$svc"
+            ctx="services/$svc"
+            grep -q "^COPY services/" "$df" && ctx=.
+            docker build -f "$df" -t "$svc:${{ github.sha }}" "$ctx"
             docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.56.2 \
               image --exit-code 1 --severity CRITICAL --ignore-unfixed --no-progress "$svc:${{ github.sha }}"
             echo "::endgroup::"
