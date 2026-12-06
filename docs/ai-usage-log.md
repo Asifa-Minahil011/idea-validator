@@ -1,6 +1,6 @@
 # AI-usage log
 
-Person C (Maha). Add your own rows below; A and B each add theirs.
+Person C (Manahil). Add your own rows below; A and B each add theirs.
 
 | Date | Tool | What was asked | What we did with it | Why / how it was checked |
 |---|---|---|---|---|
