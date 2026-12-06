@@ -10,7 +10,7 @@ pipeline {
     REGISTRY   = 'localhost:5001'
     KUBECONFIG = credentials('kubeconfig')
     NS         = 'idea-validator'
-    SERVICES   = 'gateway ui agentops'   // add more as A and B add Dockerfiles: scouts tools kb scorer verdict critic orchestrator agentops
+    SERVICES   = 'gateway ui agentops tools kb'   // add more as A and B add Dockerfiles: scouts tools kb scorer verdict critic orchestrator agentops
   }
   options { timeout(time: 30, unit: 'MINUTES'); disableConcurrentBuilds() }
 
@@ -35,9 +35,10 @@ pipeline {
         sh '''
           kubectl apply -f k8s/10-config.yaml -f k8s/20-data.yaml -f k8s/40-ingress.yaml -f k8s/50-networkpolicy.yaml
           # render the commit tag into each manifest, so Git (not a manual set-image) decides what runs
-          for f in k8s/30-gateway.yaml k8s/31-ui.yaml k8s/32-agentops.yaml; do
+          for f in k8s/20-tools.yaml k8s/25-kb.yaml k8s/30-gateway.yaml k8s/31-ui.yaml k8s/32-agentops.yaml; do
             sed "/image: .*:dev/ s#:dev#:$TAG#" $f | kubectl apply -f -
           done
+          kubectl -n $NS rollout status statefulset/qdrant --timeout=180s
           for s in $SERVICES; do
             kind=deploy; [ "$s" = agentops ] && kind=statefulset   # agentops owns a volume, so it is a StatefulSet
             kubectl -n $NS rollout status $kind/$s --timeout=180s
