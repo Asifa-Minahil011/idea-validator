@@ -6,6 +6,8 @@ services:
     build: .
     user: root          # needed to use the host docker socket; this is a local dev setup only
     ports: ["8081:8080"]
+    extra_hosts: ["idea.local:host-gateway"]
+    extra_hosts: ["idea.local:host-gateway"]
     volumes:
       - jenkins_home:/var/jenkins_home
       - /var/run/docker.sock:/var/run/docker.sock

@@ -1,11 +1,14 @@
 # AI-usage log
 
-| Date | Tool | What you asked for | What you changed | Why |
+Person C (Maha). Add your own rows below; A and B each add theirs.
+
+| Date | Tool | What was asked | What we did with it | Why / how it was checked |
 |---|---|---|---|---|
-| 2026-12-04 | Claude (claude.ai chat) | M11 Verdict Engine for Person B: deterministic gates, weighted score, confidence, sensitivity, what-if, `POST /verdict` and `POST /whatif`, config, schema, tests, README | Not recorded here. Generated code and 98 tests were produced by Claude; the team member must add what was reviewed or changed by hand | Course rule: AI use must be logged with what was changed and why |
-| 2026-12-05 | Claude (claude.ai chat) | Correct M9 to the six M11 dimensions, scores 0-5 with `null` for abstention, rubric JSON with anchors and examples for every level 0-5, M11 projection, tests | Not recorded here (team member to add manual review/changes). Claude produced a patch against the member's uploaded M9 files | M9 dimensions were incompatible with M11 |
-| 2026-12-06 | Claude (claude.ai chat) | Person B readiness audit: M9 `/health` and `/ready` shell with Dockerfile, rubric path env var, cross-service contract tests, root README, `.env.example`, this log, `docs/person_b_completion.md`; M11 README hours note | Not recorded here (team member to add). Docker was not available to Claude, so images were not built | Finish independent Person B work before integration |
-| not logged | not logged | Original M9 scorers (`3b8edc0`) and M8 Idea Generator (`d03ab98`) | Author to fill in tool, prompts and manual changes. Claude did not write these and cannot state who did | Entries must not be invented |
-| 2026-12-06 | ChatGPT (conversation assistance) | M3 orchestration integration, run-ID propagation, pipeline debugging and test guidance | The project member implemented and tested the M3 FastAPI orchestrator; ChatGPT provided implementation guidance, debugging help and verification commands | Connect M8, M9 and M11 while preserving evidence grounding and abstentions |
-| 2026-12-06 | Claude (claude.ai chat) + ChatGPT review | Person B readiness patch: M9 health/readiness shell, Docker configuration, rubric environment override and cross-service contract tests | Claude generated the patch; the project member applied it, reviewed it with ChatGPT and verified 120 M9 tests and 4 contract tests | Add service readiness and contract verification without inventing an M9 scoring endpoint |
-| 2026-12-04 | Claude | Scaffold for Person C: compose, k8s manifests, gateway (Express/TS), UI (React), GitHub Actions, Jenkinsfile, scripts, docs | TODO: list what you edited after reading it | TODO |
+| 2026-12-04 | Claude | Scaffold for Person C: compose, k8s manifests, gateway (Express/TS), UI (React), GitHub Actions, Jenkinsfile, scripts, docs | Unpacked it, ran it locally with Docker Compose, then on kind | Ran the app, the 9 gateway tests, the UI tests and the smoke test ourselves |
+| 2026-12-04 | Claude | Fix local problems: port 5432 already in use, Postgres healthcheck spam, comma not typeable in skills field | Applied the changes (compose port 5433, `pg_isready -d`, raw text state in the profile form) | Re-ran the stack and checked the UI behaved |
+| 2026-12-04 | Claude | Move run state out of gateway memory after the smoke test returned 404 across two pods | Replaced it with a Redis-backed run store | Smoke test passed with two gateway pods |
+| 2026-12-04 | Claude | AgenticOps service (traces, budgets, replay, registry, eval harness, drift, dashboard) | Deployed it; generated traffic and read the dashboard | 18 unit tests; dashboard filled from real mock traffic |
+| 2026-12-05 | Claude | Diagnose failing CI (ruff import order, duplicate `src` package for mypy, two CRITICAL CVEs in images) | Applied `ruff --fix`, per-service mypy, `apk upgrade` and npm removal in runtime images | CI went from red to green on the PR |
+| 2026-12-05 | Claude | Set up Jenkins in a container (plugins, docker CLI + buildx, kubeconfig credential) and fix its pipeline | Ran builds #1 to #6 until green | Red builds kept in Jenkins history as evidence |
+| 2026-12-05 | Claude | Requests/limits from a load test; Jenkins applies rendered manifests | Ran the load test, applied the new values through a PR | `kubectl top`, HPA scaled to 5, 0 restarts after load |
+| 2026-12-06 | Claude | Review `main` against the Person C checklist; draft report | Added the contribution table, limits section, this log | Compared against the repo contents |
