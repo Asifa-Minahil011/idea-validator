@@ -1,0 +1,17 @@
+# Jenkins in a container with Docker access (host socket) and the kind network, so kubectl can reach the cluster.
+# Start: docker compose -f infra/jenkins/docker-compose.yml up -d --build
+# Then: kind get kubeconfig --internal --name idea > kubeconfig  and upload it as a "Secret file" credential with id `kubeconfig`.
+services:
+  jenkins:
+    build: .
+    user: root          # needed to use the host docker socket; this is a local dev setup only
+    ports: ["8081:8080"]
+    volumes:
+      - jenkins_home:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks: [kind]
+networks:
+  kind:
+    external: true
+volumes:
+  jenkins_home:

@@ -1,0 +1,46 @@
+# Development only. The deployment target is Kubernetes (see k8s/).
+services:
+  postgres:
+    image: postgres:16.4
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports: ["5433:5432"]
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      retries: 10
+
+  redis:
+    image: redis:7.4-alpine
+    ports: ["6379:6379"]
+
+  gateway:
+    build: ./services/gateway
+    env_file: .env
+    environment:
+      PORT: "8000"
+    ports: ["8000:8000"]
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_started }
+
+  ui:
+    build: ./services/ui
+    environment:
+      API_BASE_URL: ${API_BASE_URL}
+    ports: ["3000:8080"]
+    depends_on: [gateway]
+
+  # Person A / B services: copy docs/templates/service.Dockerfile, then add here.
+  # kb:         { build: ./services/kb,           ports: ["8010:8000"] }
+  # tools:      { build: ./services/tools,        ports: ["8011:8000"] }
+  # scorer:     { build: ./services/scorer,       ports: ["8012:8000"] }
+  # verdict:    { build: ./services/verdict,      ports: ["8020:8000"] }
+  # critic:     { build: ./services/critic,       ports: ["8021:8000"] }
+  # orchestrator: { build: ./services/orchestrator, ports: ["8022:8000"] }
+
+volumes:
+  pgdata:
