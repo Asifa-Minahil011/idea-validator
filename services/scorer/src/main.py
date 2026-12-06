@@ -47,7 +47,7 @@ def score(req: ScoreRequest):
     for attempt in range(2):                         # one try plus one retry
         try:
             result = backends.parse_valid(backends.local_generate(system, user), valid)
-        except Exception as e:
+        except Exception as e:  # noqa: BLE001
             log.warning("local model error: %s", e)
         if result:
             STATS["local_ok"] += 1
@@ -59,7 +59,7 @@ def score(req: ScoreRequest):
         model = HOSTED_NAME
         try:
             result = backends.parse_valid(backends.hosted_generate(system, user), valid)
-        except Exception as e:
+        except Exception as e:  # noqa: BLE001
             log.error("hosted model error: %s", e)
     if result is None:
         STATS["failures"] += 1

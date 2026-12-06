@@ -1,0 +1,45 @@
+{
+  "profile": {
+    "user_id": "u_demo",
+    "skills": ["python", "react", "sql"],
+    "hours_per_week": 8,
+    "weeks_available": 10,
+    "team_size": 1,
+    "compute": "laptop",
+    "goal": "portfolio",
+    "interests": ["education", "devtools"]
+  },
+  "research": {
+    "evidence": [
+      {"evidence_id": "demo_c1#c0", "card_id": "demo_c1", "name": "NoteCards", "source": "hackernews",
+       "quote": "Turning my lecture notes into flashcards is tedious and slow", "url": "https://example.org/demo/1"},
+      {"evidence_id": "demo_c2#c0", "card_id": "demo_c2", "name": "StudyBoard", "source": "producthunt",
+       "quote": "I wish I could turn lecture notes into flashcards without manual copying", "url": "https://example.org/demo/2"},
+      {"evidence_id": "demo_c3#c0", "card_id": "demo_c3", "name": "ReviewBot", "source": "github",
+       "quote": "No way to turn code review comments into practice exercises", "url": "https://example.org/demo/3"},
+      {"evidence_id": "demo_c4#c0", "card_id": "demo_c4", "name": "DevLearn", "source": "devto",
+       "quote": "Struggling to practise from real code review feedback, it is painful", "url": "https://example.org/demo/4"}
+    ],
+    "gaps": [
+      {"niche": "education", "description": "Students find turning lecture notes into flashcards tedious and manual",
+       "evidence_ids": ["demo_c1#c0", "demo_c2#c0"]},
+      {"niche": "devtools", "description": "Developers cannot turn code review comments into practice exercises",
+       "evidence_ids": ["demo_c3#c0", "demo_c4#c0"]},
+      {"niche": "devtools", "description": "A made-up gap citing evidence that does not exist",
+       "evidence_ids": ["does_not_exist#c9"]}
+    ],
+    "existing_products": [
+      {"name": "NoteCards", "summary": "Flashcard app that imports study notes",
+       "core_features": ["flashcard import", "spaced repetition", "deck sharing"],
+       "target_user": "university students"}
+    ],
+    "niches": [
+      {"name": "education", "label": "saturated"},
+      {"name": "devtools", "label": "rising"}
+    ]
+  },
+  "niche": null,
+  "max_ideas": 3,
+  "max_rounds": 3,
+  "run_id": "demo_run_1"
+}

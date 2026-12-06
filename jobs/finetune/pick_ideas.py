@@ -1,3 +1,4 @@
+# one-off offline data scripts
 """Pick ideas (cards) for the training set, spread across niches. Writes data/finetune/ideas.jsonl."""
 import json
 import os

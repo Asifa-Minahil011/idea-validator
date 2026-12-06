@@ -18,7 +18,7 @@ DSN = os.environ["DATABASE_URL"]
 QDRANT = os.environ.get("QDRANT_URL", "http://localhost:6333")
 COMPLAINT = re.compile(
     r"\b(wish|frustrat\w*|annoying|tedious|painful|struggl\w*|too slow|slow|missing|"
-    r"no way to|hate|too expensive|pain point)\b", re.I)
+    r"no way to|hate|too expensive|pain point)\b", re.IGNORECASE)
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS niches (
@@ -76,7 +76,7 @@ def run(k: int) -> None:
         names = {c: " / ".join(terms[np.argsort(M[i].toarray()[0])[::-1][:3]])
                  for i, c in enumerate(ids)}
 
-        series = defaultdict(lambda: defaultdict(lambda: [0, 0]))
+        series: defaultdict = defaultdict(lambda: defaultdict(lambda: [0, 0]))
         complaints = defaultdict(list)
         for r, c in zip(rows, cl):
             if r[4] is not None:

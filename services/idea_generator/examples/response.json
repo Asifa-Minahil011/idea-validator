@@ -1,0 +1,396 @@
+{
+  "run_id": "demo_run_1",
+  "status": "ok",
+  "termination_reason": "all_resolved",
+  "message": "2 idea(s) survived 1 round(s); 0 dropped.",
+  "rounds_run": 1,
+  "max_rounds": 3,
+  "mock_agents": true,
+  "agents": {
+    "ideator": "mock-ideator@v0",
+    "gap_analyst": "mock-gap-analyst@v0",
+    "skeptic": "mock-skeptic@v0"
+  },
+  "survivors": [
+    {
+      "idea": {
+        "id": "idea_1",
+        "version": 1,
+        "title": "Devtools gap-closer: Developers cannot turn code review comm\u2026",
+        "summary": "Addresses an unmet need found in the research: Developers cannot turn code review comments into practice exercises",
+        "target_user": "People working in devtools",
+        "core_features": [
+          "Capture and track: Developers cannot turn code review comments into practice e\u2026",
+          "Guided workflow addressing: Developers cannot turn code review comments into practice e\u2026",
+          "Shareable summary export"
+        ],
+        "differentiators": [
+          "Built around the documented gap: Developers cannot turn code review comments into practice exercises"
+        ],
+        "gap_ids": [
+          "gap_799755b1",
+          "gap_685495b3"
+        ],
+        "evidence_ids": [
+          "demo_c3#c0",
+          "demo_c4#c0"
+        ],
+        "claims": [
+          {
+            "text": "demo_c3#c0 reports: No way to turn code review comments into practice exercises",
+            "evidence_ids": [
+              "demo_c3#c0"
+            ]
+          }
+        ],
+        "required_skills": [
+          "python",
+          "react"
+        ],
+        "compute_needed": "laptop",
+        "estimated_hours": 56.0,
+        "rationale": "Template idea scoped for a portfolio project with 64 usable hours (mock agent).",
+        "generated_by": "mock-ideator@v0"
+      },
+      "explanation": "Survived round 1. Grounded in 3 evidence item(s) from 3 platform(s) (devto, github, hackernews) and 2 gap(s). Needs about 56 h of 64 usable h (80 h total). Closest existing product: NoteCards (similarity 0.0, clear).",
+      "evidence": [
+        {
+          "evidence_id": "demo_c3#c0",
+          "card_id": "demo_c3",
+          "name": "ReviewBot",
+          "quote": "No way to turn code review comments into practice exercises",
+          "source": "github",
+          "url": "https://example.org/demo/3",
+          "date": null
+        },
+        {
+          "evidence_id": "demo_c4#c0",
+          "card_id": "demo_c4",
+          "name": "DevLearn",
+          "quote": "Struggling to practise from real code review feedback, it is painful",
+          "source": "devto",
+          "url": "https://example.org/demo/4",
+          "date": null
+        },
+        {
+          "evidence_id": "demo_c1#c0",
+          "card_id": "demo_c1",
+          "name": "NoteCards",
+          "quote": "Turning my lecture notes into flashcards is tedious and slow",
+          "source": "hackernews",
+          "url": "https://example.org/demo/1",
+          "date": null
+        }
+      ],
+      "gaps": [
+        {
+          "gap_id": "gap_799755b1",
+          "niche": "devtools",
+          "description": "Developers cannot turn code review comments into practice exercises",
+          "evidence_ids": [
+            "demo_c3#c0",
+            "demo_c4#c0"
+          ],
+          "origin": "research"
+        },
+        {
+          "gap_id": "gap_685495b3",
+          "niche": "",
+          "description": "Related evidence items describe a need or complaint: No way to turn code review comments into practice exercises | Struggling to practise from real code review feedback, it is painful | Turning my lecture notes into flashcards is tedious and slow",
+          "evidence_ids": [
+            "demo_c3#c0",
+            "demo_c4#c0",
+            "demo_c1#c0"
+          ],
+          "origin": "gap_analyst"
+        }
+      ],
+      "hours": {
+        "agent_estimate": 56.0,
+        "heuristic_floor": 56.0,
+        "effective": 56.0,
+        "capacity_total": 80.0,
+        "usable": 64.0,
+        "missing_skills": [],
+        "fits": true,
+        "shortfall": 0.0
+      },
+      "duplicate_check": {
+        "verdict": "clear",
+        "closest_product": "NoteCards",
+        "similarity": 0.0,
+        "feature_overlap": 0.0,
+        "same_user": false
+      },
+      "caveats": [],
+      "warnings": [],
+      "rounds_to_survive": 1,
+      "refined": false
+    },
+    {
+      "idea": {
+        "id": "idea_2",
+        "version": 1,
+        "title": "Education gap-closer: Students find turning lecture notes int\u2026",
+        "summary": "Addresses an unmet need found in the research: Students find turning lecture notes into flashcards tedious and manual",
+        "target_user": "People working in education",
+        "core_features": [
+          "Capture and track: Students find turning lecture notes into flashcards tedious\u2026",
+          "Guided workflow addressing: Students find turning lecture notes into flashcards tedious\u2026",
+          "Shareable summary export"
+        ],
+        "differentiators": [
+          "Built around the documented gap: Students find turning lecture notes into flashcards tedious and manual"
+        ],
+        "gap_ids": [
+          "gap_bd1361c6",
+          "gap_fcab3d2e"
+        ],
+        "evidence_ids": [
+          "demo_c1#c0",
+          "demo_c2#c0"
+        ],
+        "claims": [
+          {
+            "text": "demo_c1#c0 reports: Turning my lecture notes into flashcards is tedious and slow",
+            "evidence_ids": [
+              "demo_c1#c0"
+            ]
+          }
+        ],
+        "required_skills": [
+          "python",
+          "react"
+        ],
+        "compute_needed": "laptop",
+        "estimated_hours": 56.0,
+        "rationale": "Template idea scoped for a portfolio project with 64 usable hours (mock agent).",
+        "generated_by": "mock-ideator@v0"
+      },
+      "explanation": "Survived round 1. Grounded in 3 evidence item(s) from 3 platform(s) (github, hackernews, producthunt) and 2 gap(s). Needs about 56 h of 64 usable h (80 h total). Closest existing product: NoteCards (similarity 0.065, clear).",
+      "evidence": [
+        {
+          "evidence_id": "demo_c1#c0",
+          "card_id": "demo_c1",
+          "name": "NoteCards",
+          "quote": "Turning my lecture notes into flashcards is tedious and slow",
+          "source": "hackernews",
+          "url": "https://example.org/demo/1",
+          "date": null
+        },
+        {
+          "evidence_id": "demo_c2#c0",
+          "card_id": "demo_c2",
+          "name": "StudyBoard",
+          "quote": "I wish I could turn lecture notes into flashcards without manual copying",
+          "source": "producthunt",
+          "url": "https://example.org/demo/2",
+          "date": null
+        },
+        {
+          "evidence_id": "demo_c3#c0",
+          "card_id": "demo_c3",
+          "name": "ReviewBot",
+          "quote": "No way to turn code review comments into practice exercises",
+          "source": "github",
+          "url": "https://example.org/demo/3",
+          "date": null
+        }
+      ],
+      "gaps": [
+        {
+          "gap_id": "gap_bd1361c6",
+          "niche": "education",
+          "description": "Students find turning lecture notes into flashcards tedious and manual",
+          "evidence_ids": [
+            "demo_c1#c0",
+            "demo_c2#c0"
+          ],
+          "origin": "research"
+        },
+        {
+          "gap_id": "gap_fcab3d2e",
+          "niche": "",
+          "description": "Related evidence items describe a need or complaint: Turning my lecture notes into flashcards is tedious and slow | I wish I could turn lecture notes into flashcards without manual copy\u2026 | No way to turn code review comments into practice exercises",
+          "evidence_ids": [
+            "demo_c1#c0",
+            "demo_c2#c0",
+            "demo_c3#c0"
+          ],
+          "origin": "gap_analyst"
+        }
+      ],
+      "hours": {
+        "agent_estimate": 56.0,
+        "heuristic_floor": 56.0,
+        "effective": 56.0,
+        "capacity_total": 80.0,
+        "usable": 64.0,
+        "missing_skills": [],
+        "fits": true,
+        "shortfall": 0.0
+      },
+      "duplicate_check": {
+        "verdict": "clear",
+        "closest_product": "NoteCards",
+        "similarity": 0.065,
+        "feature_overlap": 0.0,
+        "same_user": false
+      },
+      "caveats": [],
+      "warnings": [],
+      "rounds_to_survive": 1,
+      "refined": false
+    }
+  ],
+  "dropped": [],
+  "gaps": [
+    {
+      "gap_id": "gap_bd1361c6",
+      "niche": "education",
+      "description": "Students find turning lecture notes into flashcards tedious and manual",
+      "evidence_ids": [
+        "demo_c1#c0",
+        "demo_c2#c0"
+      ],
+      "origin": "research"
+    },
+    {
+      "gap_id": "gap_799755b1",
+      "niche": "devtools",
+      "description": "Developers cannot turn code review comments into practice exercises",
+      "evidence_ids": [
+        "demo_c3#c0",
+        "demo_c4#c0"
+      ],
+      "origin": "research"
+    },
+    {
+      "gap_id": "gap_685495b3",
+      "niche": "",
+      "description": "Related evidence items describe a need or complaint: No way to turn code review comments into practice exercises | Struggling to practise from real code review feedback, it is painful | Turning my lecture notes into flashcards is tedious and slow",
+      "evidence_ids": [
+        "demo_c3#c0",
+        "demo_c4#c0",
+        "demo_c1#c0"
+      ],
+      "origin": "gap_analyst"
+    },
+    {
+      "gap_id": "gap_fcab3d2e",
+      "niche": "",
+      "description": "Related evidence items describe a need or complaint: Turning my lecture notes into flashcards is tedious and slow | I wish I could turn lecture notes into flashcards without manual copy\u2026 | No way to turn code review comments into practice exercises",
+      "evidence_ids": [
+        "demo_c1#c0",
+        "demo_c2#c0",
+        "demo_c3#c0"
+      ],
+      "origin": "gap_analyst"
+    }
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "evaluated": [
+        "idea_1",
+        "idea_2"
+      ],
+      "accepted": [
+        "idea_1",
+        "idea_2"
+      ],
+      "needs_refinement": [],
+      "dropped": [],
+      "new_gaps": 2,
+      "discarded_objections": 0
+    }
+  ],
+  "warnings": [
+    "Mock agents were used: ideas are deterministic template output built from the research text, not AI-generated research.",
+    "Research gap discarded (no valid evidence ids): A made-up gap citing evidence that does not exist"
+  ],
+  "trace": [
+    {
+      "step_id": 1,
+      "round": 1,
+      "agent": "mock-ideator@v0",
+      "kind": "agent_call",
+      "summary": "proposed 2 idea(s)",
+      "data": {
+        "ids": [
+          "idea_1",
+          "idea_2"
+        ]
+      }
+    },
+    {
+      "step_id": 2,
+      "round": 1,
+      "agent": "mock-gap-analyst@v0",
+      "kind": "agent_call",
+      "summary": "2 finding(s), 2 new gap(s) kept",
+      "data": {
+        "gaps": 4
+      }
+    },
+    {
+      "step_id": 3,
+      "round": 1,
+      "agent": "orchestrator",
+      "kind": "check",
+      "summary": "idea_1: 0 blocking issue(s)",
+      "data": {
+        "idea": "idea_1",
+        "hours": 56.0,
+        "usable": 64.0,
+        "duplicate": "clear"
+      }
+    },
+    {
+      "step_id": 4,
+      "round": 1,
+      "agent": "orchestrator",
+      "kind": "check",
+      "summary": "idea_2: 0 blocking issue(s)",
+      "data": {
+        "idea": "idea_2",
+        "hours": 56.0,
+        "usable": 64.0,
+        "duplicate": "clear"
+      }
+    },
+    {
+      "step_id": 5,
+      "round": 1,
+      "agent": "mock-skeptic@v0",
+      "kind": "agent_call",
+      "summary": "assessed 2 idea(s)",
+      "data": {
+        "verdicts": {
+          "idea_1": "accept",
+          "idea_2": "accept"
+        }
+      }
+    },
+    {
+      "step_id": 6,
+      "round": 1,
+      "agent": "orchestrator",
+      "kind": "decision",
+      "summary": "idea_1: accepted",
+      "data": {
+        "idea": "idea_1"
+      }
+    },
+    {
+      "step_id": 7,
+      "round": 1,
+      "agent": "orchestrator",
+      "kind": "decision",
+      "summary": "idea_2: accepted",
+      "data": {
+        "idea": "idea_2"
+      }
+    }
+  ]
+}

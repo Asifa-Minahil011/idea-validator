@@ -1,0 +1,14 @@
+version: '2.0'
+anchors:
+  '0': Student-profile evidence shows the project offers no relevant learning and
+    no demonstrable output.
+  '1': Little connection to the student's learning goals, and an unclear deliverable
+    with little demonstrable skill.
+  '2': Limited opportunity to practise relevant skills and limited demonstration of
+    practical skills.
+  '3': Supports at least one stated learning goal, and a working project can demonstrate
+    relevant skills.
+  '4': Strongly supports multiple relevant learning goals, and a polished, explainable
+    project demonstrates multiple useful skills.
+  '5': Substantial, demonstrable progress toward important learning goals, and a substantial,
+    validated project gives compelling evidence of technical ability and outcomes.

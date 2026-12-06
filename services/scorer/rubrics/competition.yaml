@@ -1,0 +1,14 @@
+version: '2.0'
+anchors:
+  '0': 'Evidence shows a saturated landscape: strong, established alternatives already
+    serve the same users well, with no evident room to enter.'
+  '1': Several strong alternatives are evidenced and the opening for a new entrant
+    is weak or doubtful.
+  '2': Alternatives are evidenced and the landscape is largely crowded; room to enter
+    is narrow or unclear.
+  '3': Relevant alternatives are identified with mixed strength; some room to enter
+    is evidenced.
+  '4': Several alternatives are compared and the evidence shows meaningful gaps or
+    few direct competitors.
+  '5': Thorough landscape evidence shows few or weak direct competitors and clear
+    room to enter.

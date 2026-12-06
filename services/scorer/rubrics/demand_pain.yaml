@@ -1,0 +1,8 @@
+version: '2.0'
+anchors:
+  '0': Evidence indicates the target audience does not experience the stated problem.
+  '1': Problem is vague or supported only by assumptions.
+  '2': Limited indications of the problem, with little audience evidence.
+  '3': Some credible evidence that the target audience experiences the problem.
+  '4': Multiple credible sources demonstrate a recurring problem.
+  '5': Strong, consistent evidence demonstrates a frequent and significant problem.

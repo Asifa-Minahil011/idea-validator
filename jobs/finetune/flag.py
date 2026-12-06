@@ -1,3 +1,4 @@
+# ruff: noqa: SIM115  # one-off offline data scripts
 """Flag labels likely to be wrong. Writes data/finetune/flagged.json."""
 import json
 import re
@@ -11,7 +12,7 @@ for r in rows:
     s, lab = r["label"]["score"], r["label"]
     why = []
     if r["dimension"] in ("competition", "differentiation", "learning") and s <= 1 \
-            and not lab["evidence_ids"] and re.search(r"no (direct )?(competitor )?evidence", lab["reason"], re.I):
+            and not lab["evidence_ids"] and re.search(r"no (direct )?(competitor )?evidence", lab["reason"], re.IGNORECASE):
         why.append("no-evidence scored low on a non-evidence dimension")
     if r["dimension"] == "competition" and s == 0 and not lab["evidence_ids"]:
         why.append("competition 0 without citations")

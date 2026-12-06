@@ -1,3 +1,4 @@
+# ruff: noqa: SIM115  # one-off offline data scripts
 """Draft labels with a hosted model using the rubrics. Writes data/finetune/labels.jsonl.
 Resumable: skips (idea, dimension) pairs already labelled."""
 import json
@@ -50,7 +51,7 @@ def build(idea: dict, dim: str):
 
 
 def parse(text: str, valid: set[str]):
-    m = re.search(r"\{.*\}", text, re.S)
+    m = re.search(r"\{.*\}", text, re.DOTALL)
     if not m:
         return None
     try:

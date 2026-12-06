@@ -1,3 +1,4 @@
+# ruff: noqa: SIM115  # one-off offline data scripts
 """Build train/val/test jsonl (chat format), split BY IDEA. Output goes to jobs/finetune/data/."""
 import json
 import random
@@ -63,8 +64,7 @@ out = Path("jobs/finetune/data")
 out.mkdir(exist_ok=True)
 for name, rows in (("train", train), ("val", val), ("test", test)):
     with open(out / f"{name}.jsonl", "w") as f:
-        for t in rows:
-            f.write(json.dumps(t, ensure_ascii=False) + "\n")
+        f.writelines(json.dumps(t, ensure_ascii=False) + "\n" for t in rows)
 dims = lambda rows: dict(sorted(defaultdict(int, {d: sum(1 for t in rows if t['dimension'] == d) for d in anchors}).items()))
 lvl = lambda rows: dict(sorted(defaultdict(int, {k: sum(1 for t in rows if round(json.loads(t['messages'][2]['content'])['score']) == k) for k in range(6)}).items()))
 print(f"train {len(train)} ({len({t['idea_id'] for t in train})} ideas), "
