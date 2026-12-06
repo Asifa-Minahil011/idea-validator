@@ -1,11 +1,11 @@
+node_modules/
+dist/
 .env
+*.log
 __pycache__/
 .venv/
+traces/
+eval/results/
 *.gguf
 *.safetensors
-data/
-models/
-
-!jobs/finetune/data/
-
-!jobs/finetune/data/
+.DS_Store
