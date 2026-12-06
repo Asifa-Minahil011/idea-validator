@@ -1,5 +1,6 @@
-from src.sanitiser import sanitise
 from src.policy import is_allowed
+from src.sanitiser import sanitise
+
 
 def test_blocked_domain():
     assert not is_allowed("https://evil.example.com/x")
@@ -22,7 +23,6 @@ import asyncio
 
 import httpx
 import respx
-
 from src import policy
 
 
@@ -50,3 +50,7 @@ def test_robots_disallow_blocks_page():
 
     blocked, allowed = asyncio.run(run())
     assert blocked is False and allowed is True
+
+
+def test_devto_allowed():
+    assert is_allowed("https://dev.to/api/articles?per_page=10")

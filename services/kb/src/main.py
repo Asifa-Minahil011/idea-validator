@@ -1,5 +1,5 @@
 import os
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import psycopg
 from fastapi import FastAPI, HTTPException
@@ -53,7 +53,7 @@ def ready():
             c.execute("SELECT 1")
         qc().get_collection(COLLECTION)
         return {"status": "ready"}
-    except Exception:
+    except Exception:  # noqa: BLE001
         raise HTTPException(503, "dependencies unreachable")
 
 
@@ -100,7 +100,7 @@ def search(req: SearchRequest):
     fused = rrf([[h["chunk_id"] for h in vec], [h["chunk_id"] for h in kw]])
     hits = [{**by_id[i], "score": s} for i, s in fused.items()]
     hits = rerank(req.query, hits)[: req.k]
-    now = datetime.now(timezone.utc).isoformat()
+    now = datetime.now(UTC).isoformat()
     return {"query": req.query, "results": [
         {"evidence_id": h["chunk_id"], "card_id": h["card_id"], "name": h["name"],
          "quote": (h.get("text") or h["name"])[:240], "source": h["source"],

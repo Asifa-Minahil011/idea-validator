@@ -1,0 +1,26 @@
+# Single entry point. Add `127.0.0.1 idea.local` to your hosts file.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: web
+  namespace: idea-validator
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /$2
+    # SSE (live agent progress) must not be buffered or cut after 60 s
+    nginx.ingress.kubernetes.io/proxy-buffering: "off"
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "3600"
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: idea.local
+      http:
+        paths:
+          - path: /agentops(/|$)(.*)
+            pathType: ImplementationSpecific
+            backend: { service: { name: agentops, port: { number: 8000 } } }
+          - path: /api(/|$)(.*)
+            pathType: ImplementationSpecific
+            backend: { service: { name: gateway, port: { number: 8000 } } }
+          - path: /()(.*)
+            pathType: ImplementationSpecific
+            backend: { service: { name: ui, port: { number: 8080 } } }
