@@ -1,0 +1,70 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata: { name: qdrant, namespace: idea-validator }
+spec:
+  serviceName: qdrant
+  replicas: 1
+  selector: { matchLabels: { app: qdrant } }
+  template:
+    metadata: { labels: { app: qdrant } }
+    spec:
+      containers:
+        - name: qdrant
+          image: qdrant/qdrant:v1.11.3
+          ports: [{ containerPort: 6333 }, { containerPort: 6334 }]
+          readinessProbe: { httpGet: { path: /readyz, port: 6333 }, periodSeconds: 5 }
+          livenessProbe: { httpGet: { path: /livez, port: 6333 }, periodSeconds: 10 }
+          resources:
+            requests: { cpu: 50m, memory: 128Mi }
+            limits: { cpu: 500m, memory: 512Mi }
+          volumeMounts: [{ name: data, mountPath: /qdrant/storage }]
+  volumeClaimTemplates:
+    - metadata: { name: data }
+      spec:
+        accessModes: [ReadWriteOnce]
+        resources: { requests: { storage: 1Gi } }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: qdrant, namespace: idea-validator }
+spec:
+  selector: { app: qdrant }
+  ports: [{ name: http, port: 6333 }, { name: grpc, port: 6334 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: kb, namespace: idea-validator }
+spec:
+  replicas: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: { maxUnavailable: 0, maxSurge: 1 }
+  selector: { matchLabels: { app: kb } }
+  template:
+    metadata: { labels: { app: kb } }
+    spec:
+      containers:
+        - name: kb
+          image: localhost:5001/kb:dev
+          imagePullPolicy: IfNotPresent
+          ports: [{ containerPort: 8000 }]
+          envFrom:
+            - configMapRef: { name: platform-config }
+          env:
+            - { name: POSTGRES_USER, valueFrom: { secretKeyRef: { name: platform-secrets, key: POSTGRES_USER } } }
+            - { name: POSTGRES_PASSWORD, valueFrom: { secretKeyRef: { name: platform-secrets, key: POSTGRES_PASSWORD } } }
+            - { name: POSTGRES_DB, valueFrom: { secretKeyRef: { name: platform-secrets, key: POSTGRES_DB } } }
+            - { name: DATABASE_URL, value: "postgresql://$(POSTGRES_USER):$(POSTGRES_PASSWORD)@postgres:5432/$(POSTGRES_DB)" }
+            - { name: QDRANT_URL, value: "http://qdrant:6333" }
+          readinessProbe: { httpGet: { path: /ready, port: 8000 }, periodSeconds: 5 }
+          livenessProbe: { httpGet: { path: /health, port: 8000 }, initialDelaySeconds: 10, periodSeconds: 10 }
+          resources:
+            requests: { cpu: 100m, memory: 256Mi }
+            limits: { cpu: 1000m, memory: 768Mi }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: kb, namespace: idea-validator }
+spec:
+  selector: { app: kb }
+  ports: [{ port: 8000 }]

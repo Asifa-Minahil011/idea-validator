@@ -8,11 +8,11 @@ spec:
     rollingUpdate: { maxUnavailable: 0, maxSurge: 1 }
   selector: { matchLabels: { app: tools } }
   template:
-    metadata: { labels: { app: tools, role: internet-egress } }
+    metadata: { labels: { app: tools, role: internet-egress, egress: internet } }
     spec:
       containers:
         - name: tools
-          image: tools:v1
+          image: localhost:5001/tools:v1
           imagePullPolicy: IfNotPresent
           ports: [{ containerPort: 8000 }]
           env:
