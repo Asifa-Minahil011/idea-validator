@@ -890,7 +890,7 @@ def what_if(req: WhatIfRequest, cfg: VerdictConfig) -> WhatIfResponse:
         if d in req.changes:
             old = old_scores[d]
             before = old.score if old else float("nan")
-            after = req.changes[d].score  # type: ignore[index]
+            after = req.changes[d].score
             applied.append(
                 DimensionChange(
                     dimension=d,
