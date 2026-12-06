@@ -79,10 +79,33 @@ Run an evaluation on the cluster: `kubectl apply -f k8s/60-jobs.yaml && kubectl 
 ```
 services/gateway   M1 API gateway + M2 (Postgres schema, Redis cache) - TypeScript/Express
 services/ui        M1 web UI - React, config read at runtime from /config.json
-services/<...>     A and B services (copy docs/templates/service.Dockerfile)
+services/agentops  M13 AgenticOps - FastAPI (traces, budgets, replay, registry, eval, drift, dashboard)
+services/scouts    A: source connectors (Hacker News, dev.to)       services/kb   A: card store, hybrid search (RRF)
+services/tools     B: tool layer (allow-list policy, sanitiser)      services/validation  B: evidence checks and dimension scorers
+jobs/ingestion     A: ingestion + embedding jobs                     eval/retrieval  A: recall@5 gate with baseline
 k8s/               manifests          scripts/   cluster, deploy, smoke, netpol, eval check
 docs/              contracts, decisions, measurements, AI-usage log
 ```
+
+## Contribution
+
+Git author names in this repo: `Asifa Minahil`, `Minah`, `ManahilAftab`. Fill the Name column before submitting.
+
+| Person | Name | Owned modules | Evidence in the repo |
+|---|---|---|---|
+| A: Data and ML | _fill in_ | scouts, ingestion, kb (hybrid search), retrieval eval gate | `services/scouts`, `jobs/ingestion`, `services/kb`, `eval/retrieval` |
+| B: Agents and decision logic | _fill in_ | validation agents, tool layer, policy and sanitiser | `services/validation`, `services/tools` |
+| C: Product and platform | Maha | M1 UI and gateway, M2 profile/session/cache, M13 AgenticOps, M14 platform | `services/gateway`, `services/ui`, `services/agentops`, `k8s/`, `.github/`, `Jenkinsfile`, `infra/jenkins`, `scripts/`, `docs/` |
+
+## Current limits (read before demoing)
+
+* The orchestrator and verdict engine are **stand-ins** in the gateway (`ORCHESTRATOR_URL` is empty). Latency and cost figures
+  on the AgenticOps dashboard come from these stand-ins, not from real model calls.
+* `services/agentops/eval/labelled.sample.jsonl` is a 6-item **sample** and `eval/baseline.json` is a placeholder; the nightly
+  comparison is only meaningful once the team's real labelled set and engine are in.
+* `services/kb`, `services/scouts` and `services/validation` do not have a Dockerfile or manifest yet, so they are tested in CI
+  but not deployed on the cluster.
+* Load-test numbers in `docs/measurements.md` were taken on a single-laptop kind cluster.
 
 ## Never commit
 
