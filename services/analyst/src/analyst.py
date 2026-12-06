@@ -18,7 +18,7 @@ DSN = os.environ["DATABASE_URL"]
 QDRANT = os.environ.get("QDRANT_URL", "http://localhost:6333")
 COMPLAINT = re.compile(
     r"\b(wish|frustrat\w*|annoying|tedious|painful|struggl\w*|too slow|slow|missing|"
-    r"no way to|hate|too expensive|pain point)\b", re.I)
+    r"no way to|hate|too expensive|pain point)\b", re.IGNORECASE)
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS niches (

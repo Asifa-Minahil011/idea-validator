@@ -1,3 +1,4 @@
+# ruff: noqa: SIM115, PERF102  # one-off offline data scripts
 """Export labels for hand-checking. Writes data/finetune/to_check.md and check.json.
 Samples evenly across dimensions and score levels so 3s and low scores are not ignored."""
 import json

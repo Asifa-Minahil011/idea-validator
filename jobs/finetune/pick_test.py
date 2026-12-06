@@ -1,3 +1,4 @@
+# ruff: noqa: SIM115  # one-off offline data scripts
 """Choose ~12 whole ideas as the test set. Reuses existing human_scores from check.json,
 exports the remaining (idea, dimension) pairs to check. Writes data/finetune/test_ideas.json,
 check2.json and to_check2.md."""

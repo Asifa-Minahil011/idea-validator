@@ -1,3 +1,4 @@
+# ruff: noqa: SIM115  # one-off offline data scripts
 """For each picked idea, retrieve evidence with M6 /search. Writes data/finetune/evidenced.jsonl."""
 import json
 import os
@@ -16,6 +17,5 @@ for line in open("data/finetune/ideas.jsonl"):
     idea["evidence"] = ev
     out.append(idea)
 with open("data/finetune/evidenced.jsonl", "w") as f:
-    for o in out:
-        f.write(json.dumps(o) + "\n")
+    f.writelines(json.dumps(o) + "\n" for o in out)
 print(f"gathered evidence for {len(out)} ideas; avg {sum(len(o['evidence']) for o in out)/len(out):.1f} items")
