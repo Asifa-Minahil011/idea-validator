@@ -8,7 +8,14 @@ import redis.asyncio as redis
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 
-from .policy import USER_AGENT, auth_headers, is_allowed, robots_exempt, robots_ok, wait_time
+from .policy import (
+    USER_AGENT,
+    auth_headers,
+    is_allowed,
+    robots_exempt,
+    robots_ok,
+    wait_time,
+)
 from .sanitiser import sanitise
 
 app = FastAPI(title="M5 Tool Layer")
@@ -31,7 +38,7 @@ async def ready():
     try:
         await r.ping()
         return {"status": "ready"}
-    except Exception:
+    except (redis.RedisError, OSError):
         raise HTTPException(503, "redis unreachable")
 
 
