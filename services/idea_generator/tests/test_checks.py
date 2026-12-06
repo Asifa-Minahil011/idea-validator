@@ -1,8 +1,14 @@
 from src.checks import (
-    candidate_similarity, compute_ok, duplicate_check, hard_issues, hours_report, split_valid_ids,
+    candidate_similarity,
+    compute_ok,
+    duplicate_check,
+    hard_issues,
+    hours_report,
+    split_valid_ids,
 )
 from src.config import DebateConfig
 from src.models import ExistingProduct
+
 from .helpers import idea, profile
 
 CFG = DebateConfig()
@@ -91,8 +97,8 @@ def test_candidate_similarity_identical_is_one():
 
 
 def _issues(i, **kw):
-    args = dict(grounding_evidence=["e1#c0", "e2#c0", "e3#c0"], grounding_platforms=3,
-                gap_ids=["g1"], products=[])
+    args = {"grounding_evidence": ["e1#c0", "e2#c0", "e3#c0"], "grounding_platforms": 3,
+                "gap_ids": ["g1"], "products": []}
     args.update(kw)
     return hard_issues(i, profile(), CFG, **args)[0]
 

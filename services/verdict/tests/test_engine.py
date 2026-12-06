@@ -72,26 +72,26 @@ def test_floor_breach_below_t_no_is_nogo(cfg):
 GATE_CASES = [
     (
         "evidence",
-        dict(evidence={"n_sources": 2, "n_platforms": 2, "evidence_ids": ["a"]}),
+        {"evidence": {"n_sources": 2, "n_platforms": 2, "evidence_ids": ["a"]}},
         "INSUFFICIENT_EVIDENCE",
     ),
     (
         "evidence",
-        dict(evidence={"n_sources": 5, "n_platforms": 1, "evidence_ids": ["a"]}),
+        {"evidence": {"n_sources": 5, "n_platforms": 1, "evidence_ids": ["a"]}},
         "INSUFFICIENT_EVIDENCE",
     ),
     (
         "evidence",
-        dict(evidence={"n_sources": 5, "n_platforms": 2, "evidence_ids": []}),
+        {"evidence": {"n_sources": 5, "n_platforms": 2, "evidence_ids": []}},
         "INSUFFICIENT_EVIDENCE",
     ),
-    ("feasibility", dict(feasibility={"estimated_hours": 120, "available_hours": 100}), "NO-GO"),
+    ("feasibility", {"feasibility": {"estimated_hours": 120, "available_hours": 100}}, "NO-GO"),
     (
         "risk",
-        dict(risk_blockers=[{"description": "Stores minors' data", "evidence_ids": ["r1"]}]),
+        {"risk_blockers": [{"description": "Stores minors' data", "evidence_ids": ["r1"]}]},
         "NO-GO",
     ),
-    ("duplicate", dict(duplicates=[{"product": "CloneApp", "evidence_ids": ["d1"]}]), "NO-GO"),
+    ("duplicate", {"duplicates": [{"product": "CloneApp", "evidence_ids": ["d1"]}]}, "NO-GO"),
 ]
 
 
@@ -134,12 +134,12 @@ def test_duplicate_override_with_differentiation_3(cfg):
 
 
 def test_gate_order_and_first_failure_decides(cfg):
-    bad = dict(
-        evidence={"n_sources": 1, "n_platforms": 1, "evidence_ids": ["a"]},
-        feasibility={"estimated_hours": 999, "available_hours": 1},
-        risk_blockers=[{"description": "x"}],
-        duplicates=[{"product": "P"}],
-    )
+    bad = {
+        "evidence": {"n_sources": 1, "n_platforms": 1, "evidence_ids": ["a"]},
+        "feasibility": {"estimated_hours": 999, "available_hours": 1},
+        "risk_blockers": [{"description": "x"}],
+        "duplicates": [{"product": "P"}],
+    }
     sc = {**WORKED, "differentiation": 1.0}
     r = run(cfg, scores=sc, **bad)
     assert [g.gate for g in r.gates] == ["evidence", "feasibility", "risk", "duplicate"]
@@ -437,9 +437,9 @@ def test_what_would_make_go_respects_floor(cfg):
 
 
 def test_what_would_make_go_fixes_duplicate_gate_via_differentiation(cfg):
-    kw = dict(
-        scores={**all_same(4.0), "differentiation": 2.0}, duplicates=[{"product": "CloneApp"}]
-    )
+    kw = {
+        "scores": {**all_same(4.0), "differentiation": 2.0}, "duplicates": [{"product": "CloneApp"}]
+    }
     assert run(cfg, **kw).verdict == "NO-GO"
     s = what_would_make_go(req(**kw), cfg)
     assert s.achievable
@@ -450,9 +450,9 @@ def test_what_would_make_go_fixes_duplicate_gate_via_differentiation(cfg):
 @pytest.mark.parametrize(
     ("gate", "over"),
     [
-        ("Evidence", dict(evidence={"n_sources": 1, "n_platforms": 1, "evidence_ids": ["a"]})),
-        ("Feasibility", dict(feasibility={"estimated_hours": 500, "available_hours": 10})),
-        ("Risk", dict(risk_blockers=[{"description": "illegal"}])),
+        ("Evidence", {"evidence": {"n_sources": 1, "n_platforms": 1, "evidence_ids": ["a"]}}),
+        ("Feasibility", {"feasibility": {"estimated_hours": 500, "available_hours": 10}}),
+        ("Risk", {"risk_blockers": [{"description": "illegal"}]}),
     ],
 )
 def test_what_would_make_go_impossible_when_gate_fails(cfg, gate, over):

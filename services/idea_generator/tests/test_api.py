@@ -3,9 +3,9 @@ import pathlib
 
 import pytest
 from fastapi.testclient import TestClient
-
 from src import main
 from src.debate import DebateOrchestrator
+
 from .helpers import Boom, ScriptedGapAnalyst, ScriptedSkeptic
 
 client = TestClient(main.app)

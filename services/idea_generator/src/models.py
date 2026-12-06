@@ -107,7 +107,7 @@ class GapInput(_Lenient):
     evidence_ids: list[str] = Field(default_factory=list, max_length=50)
 
     @classmethod
-    def from_m7_row(cls, niche: str, card_id: str, snippet: str, chunk: str = "c0") -> "GapInput":
+    def from_m7_row(cls, niche: str, card_id: str, snippet: str, chunk: str = "c0") -> GapInput:
         return cls(niche=niche, description=snippet, evidence_ids=[f"{card_id}#{chunk}"])
 
 
@@ -334,7 +334,7 @@ class GenerationResult(_Strict):
     trace: list[TraceEvent]
 
     @model_validator(mode="after")
-    def _status_matches(self) -> "GenerationResult":
+    def _status_matches(self) -> GenerationResult:
         if (self.status == "ok") != bool(self.survivors):
             raise ValueError("status must be 'ok' exactly when there are survivors")
         return self

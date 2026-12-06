@@ -9,14 +9,22 @@ from __future__ import annotations
 import re
 
 from ..models import (
-    Claim, GapAnalystInput, GapFinding, GapRecord, Idea, IdeatorInput, Objection, RefineTask,
-    SkepticAssessment, SkepticInput,
+    Claim,
+    GapAnalystInput,
+    GapFinding,
+    GapRecord,
+    Idea,
+    IdeatorInput,
+    Objection,
+    RefineTask,
+    SkepticAssessment,
+    SkepticInput,
 )
 from ..text import short, tokens
 
 _COMPLAINT = re.compile(
     r"\b(wish|frustrat\w*|annoying|tedious|painful|struggl\w*|slow|missing|no way to|hate|"
-    r"too expensive|pain point|manual\w*)\b", re.I)
+    r"too expensive|pain point|manual\w*)\b", re.IGNORECASE)
 _NICHE_ORDER = {"rising": 0, None: 1, "flat": 1, "saturated": 2}
 _FEATURE_TEMPLATES = [
     "Capture and track: {s}", "Guided workflow addressing: {s}", "Shareable summary export",
@@ -164,8 +172,8 @@ class MockSkeptic:
                     evidence_ids=list(idea.evidence_ids[:3])))
 
             reject = any(
-                (o.category == "duplication" and (o.details.get("similarity") or 0) >= 0.85)
-                or (o.category == "feasibility" and (o.details.get("ratio") or 0) >= 2.0)
+                (o.category == "duplication" and float(o.details.get("similarity") or 0) >= 0.85)
+                or (o.category == "feasibility" and float(o.details.get("ratio") or 0) >= 2.0)
                 for o in blocking)
             if reject:
                 verdict, why = "reject", "Cannot be justified or scoped for this student as proposed."

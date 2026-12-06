@@ -3,6 +3,7 @@
 from fastapi import FastAPI, HTTPException
 
 from services.idea_generator.src.models import GenerationRequest
+
 from .pipeline import run_pipeline
 
 app = FastAPI(title="M3 Orchestrator", version="1.0.0")

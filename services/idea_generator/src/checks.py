@@ -7,8 +7,14 @@ from __future__ import annotations
 
 from .config import DebateConfig
 from .models import (
-    COMPUTE_RANK, DuplicateCheck, EffortModel, ExistingProduct, HoursReport, Idea,
-    Objection, StudentProfile,
+    COMPUTE_RANK,
+    DuplicateCheck,
+    EffortModel,
+    ExistingProduct,
+    HoursReport,
+    Idea,
+    Objection,
+    StudentProfile,
 )
 from .text import jaccard, short, tokens
 

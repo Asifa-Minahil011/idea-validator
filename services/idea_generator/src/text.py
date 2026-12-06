@@ -2,9 +2,7 @@
 Lexical only: it catches renamed copies, not clever paraphrases (see README limitations)."""
 import re
 
-_STOP = frozenset("""a an and are as at be by for from has have in into is it its of on or that the their
-this to tool app application platform system service with your you our we can will help helps using use
-based simple new easy fast better via per etc""".split())
+_STOP = frozenset(["a", "an", "and", "are", "as", "at", "be", "by", "for", "from", "has", "have", "in", "into", "is", "it", "its", "of", "on", "or", "that", "the", "their", "this", "to", "tool", "app", "application", "platform", "system", "service", "with", "your", "you", "our", "we", "can", "will", "help", "helps", "using", "use", "based", "simple", "new", "easy", "fast", "better", "via", "per", "etc"])
 _WORD = re.compile(r"[a-z0-9]+")
 
 

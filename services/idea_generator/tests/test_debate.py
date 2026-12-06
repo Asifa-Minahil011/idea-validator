@@ -1,10 +1,17 @@
 import pytest
-
 from src.agents import build_mock_agents
 from src.debate import AgentFailure, DebateOrchestrator
 from src.models import Claim, ExistingProduct, GapFinding, Objection, SkepticAssessment
+
 from .helpers import (
-    Boom, ScriptedGapAnalyst, ScriptedIdeator, ScriptedSkeptic, idea, profile, request, research,
+    Boom,
+    ScriptedGapAnalyst,
+    ScriptedIdeator,
+    ScriptedSkeptic,
+    idea,
+    profile,
+    request,
+    research,
 )
 
 

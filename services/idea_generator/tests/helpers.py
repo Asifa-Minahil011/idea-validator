@@ -1,44 +1,49 @@
 """Builders and scripted agents for tests. Scripted agents are NOT mocks of AI quality:
 they return exactly what a test tells them to, to exercise the orchestrator's rules."""
 from src.models import (
-    EvidenceItem, GapInput, GenerationRequest, Idea, ResearchBundle,
-    SkepticAssessment, StudentProfile,
+    EvidenceItem,
+    GapInput,
+    GenerationRequest,
+    Idea,
+    ResearchBundle,
+    SkepticAssessment,
+    StudentProfile,
 )
 
 
 def profile(**kw) -> StudentProfile:
-    d = dict(skills=["python", "react"], hours_per_week=10, weeks_available=10, team_size=1,
-             compute="laptop", goal="portfolio", interests=["education"])
+    d = {"skills": ["python", "react"], "hours_per_week": 10, "weeks_available": 10, "team_size": 1,
+             "compute": "laptop", "goal": "portfolio", "interests": ["education"]}
     d.update(kw)
     return StudentProfile(**d)  # 100 h total, 80 usable
 
 
 def research(**kw) -> ResearchBundle:
-    d = dict(
-        evidence=[
+    d = {
+        "evidence": [
             EvidenceItem(evidence_id="e1#c0", source="hackernews", quote="exporting notes is tedious"),
             EvidenceItem(evidence_id="e2#c0", source="github", quote="no way to share decks"),
             EvidenceItem(evidence_id="e3#c0", source="producthunt", quote="wish for offline mode"),
         ],
-        gaps=[GapInput(gap_id="g1", niche="education", description="notes export is tedious",
+        "gaps": [GapInput(gap_id="g1", niche="education", description="notes export is tedious",
                        evidence_ids=["e1#c0", "e2#c0"])],
-        existing_products=[],
-    )
+        "existing_products": [],
+    }
     d.update(kw)
     return ResearchBundle(**d)
 
 
 def idea(id="idea_1", **kw) -> Idea:
-    d = dict(id=id, title="Lecture slide tracker", summary="Track which lecture slides were reviewed",
-             target_user="university students", core_features=["slide checklist", "review reminders", "progress chart"],
-             differentiators=["works offline on any slide format"], gap_ids=["g1"],
-             evidence_ids=["e1#c0", "e2#c0"], required_skills=["python"], estimated_hours=56)
+    d = {"id": id, "title": "Lecture slide tracker", "summary": "Track which lecture slides were reviewed",
+             "target_user": "university students", "core_features": ["slide checklist", "review reminders", "progress chart"],
+             "differentiators": ["works offline on any slide format"], "gap_ids": ["g1"],
+             "evidence_ids": ["e1#c0", "e2#c0"], "required_skills": ["python"], "estimated_hours": 56}
     d.update(kw)
     return Idea(**d)
 
 
 def request(**kw) -> GenerationRequest:
-    d = dict(profile=profile(), research=research())
+    d = {"profile": profile(), "research": research()}
     d.update(kw)
     return GenerationRequest(**d)
 

@@ -1,3 +1,4 @@
+# ruff: noqa: TRY004
 import json
 import os
 from math import isfinite
@@ -5,7 +6,6 @@ from pathlib import Path
 from typing import Any
 
 from .scorers import DIMENSIONS
-
 
 # Find the repository root in local development. In Docker, the repository
 # root is not included, so fall back to /app where the rubric is mounted.

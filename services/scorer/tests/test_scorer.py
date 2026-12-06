@@ -2,7 +2,6 @@ import json
 
 import pytest
 from fastapi.testclient import TestClient
-
 from src import backends, main
 
 GOOD = json.dumps({"score": 3, "confidence": 0.7, "evidence_ids": ["c1#c0"], "reason": "ok"})

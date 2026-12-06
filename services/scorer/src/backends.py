@@ -11,12 +11,12 @@ _local = None
 
 def parse_valid(text: str, valid_ids: set[str]) -> RawScore | None:
     """Return a validated score, or None if the reply breaks any rule."""
-    m = re.search(r"\{.*\}", text or "", re.S)
+    m = re.search(r"\{.*\}", text or "", re.DOTALL)
     if not m:
         return None
     try:
         raw = RawScore(**json.loads(m.group(0)))
-    except Exception:
+    except Exception:  # noqa: BLE001
         return None
     if not set(raw.evidence_ids) <= valid_ids:      # fake evidence ids are rejected
         return None

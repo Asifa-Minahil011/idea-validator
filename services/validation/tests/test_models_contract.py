@@ -1,6 +1,5 @@
 import pytest
 from pydantic import ValidationError
-
 from src.models import ScoreResult
 from src.scorers import DIMENSIONS
 

@@ -13,7 +13,12 @@ from __future__ import annotations
 from typing import Protocol, runtime_checkable
 
 from ..models import (
-    GapAnalystInput, GapFinding, Idea, IdeatorInput, SkepticAssessment, SkepticInput,
+    GapAnalystInput,
+    GapFinding,
+    Idea,
+    IdeatorInput,
+    SkepticAssessment,
+    SkepticInput,
 )
 
 

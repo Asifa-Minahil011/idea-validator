@@ -1,12 +1,12 @@
 from services.idea_generator.src.models import GenerationRequest
 from services.orchestrator.src.pipeline import (
+    _m9_evidence,
     _m11_duplicates,
     _m11_evidence,
-    _m9_evidence,
     _verdict_payload,
 )
-from services.validation.src.scorers import run_scorers
 from services.validation.src.projection import to_m11_scores
+from services.validation.src.scorers import run_scorers
 
 
 def make_request():

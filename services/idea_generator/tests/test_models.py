@@ -1,7 +1,7 @@
 import pytest
 from pydantic import ValidationError
-
 from src.models import GapInput, GenerationRequest, Idea
+
 from .helpers import idea, profile, research
 
 
@@ -11,8 +11,8 @@ def test_valid_request_defaults():
 
 
 @pytest.mark.parametrize("bad", [
-    dict(hours_per_week=0), dict(hours_per_week=-5), dict(weeks_available=0),
-    dict(team_size=0), dict(goal="fame"), dict(compute="quantum"),
+    {"hours_per_week": 0}, {"hours_per_week": -5}, {"weeks_available": 0},
+    {"team_size": 0}, {"goal": "fame"}, {"compute": "quantum"},
 ])
 def test_invalid_profile_rejected(bad):
     with pytest.raises(ValidationError):

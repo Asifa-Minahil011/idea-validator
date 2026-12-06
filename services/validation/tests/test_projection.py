@@ -1,5 +1,4 @@
 import pytest
-
 from src.models import ScoreResult
 from src.projection import to_m11_scores
 from src.scorers import DIMENSIONS, run_scorers

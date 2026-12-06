@@ -4,9 +4,16 @@ from src.agents.base import GapAnalyst, Ideator, Skeptic
 from src.checks import effort_model, usable_hours
 from src.config import DebateConfig
 from src.models import (
-    EvidenceItem, GapAnalystInput, GapRecord, IdeatorInput, NicheInfo, Objection, RefineTask,
+    EvidenceItem,
+    GapAnalystInput,
+    GapRecord,
+    IdeatorInput,
+    NicheInfo,
+    Objection,
+    RefineTask,
     SkepticInput,
 )
+
 from .helpers import idea, profile, research
 
 CFG = DebateConfig()
@@ -17,8 +24,8 @@ def ideator_input(prof=None, res=None, gaps=None, **kw):
     gaps = gaps if gaps is not None else [
         GapRecord(gap_id=g.gap_id, niche=g.niche, description=g.description,
                   evidence_ids=g.evidence_ids, origin="research") for g in res.gaps]
-    d = dict(round_number=1, profile=prof, research=res, gaps=gaps, want_new=5,
-             usable_hours=usable_hours(prof, CFG), effort=effort_model(CFG))
+    d = {"round_number": 1, "profile": prof, "research": res, "gaps": gaps, "want_new": 5,
+             "usable_hours": usable_hours(prof, CFG), "effort": effort_model(CFG)}
     d.update(kw)
     return IdeatorInput(**d)
 

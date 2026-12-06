@@ -1,7 +1,6 @@
 from copy import deepcopy
 
 import pytest
-
 from src.rubrics import load_rubrics, validate_rubrics
 
 

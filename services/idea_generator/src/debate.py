@@ -21,13 +21,32 @@ from pydantic import ValidationError
 
 from .agents.base import GapAnalyst, Ideator, Skeptic
 from .checks import (
-    candidate_similarity, effort_model, hard_issues, split_valid_ids, usable_hours,
+    candidate_similarity,
+    effort_model,
+    hard_issues,
+    split_valid_ids,
+    usable_hours,
 )
 from .config import DebateConfig
 from .models import (
-    DroppedIdea, DuplicateCheck, EvidenceItem, GapAnalystInput, GapFinding, GapRecord,
-    GenerationRequest, GenerationResult, HoursReport, Idea, IdeatorInput, Objection,
-    RefineTask, RoundSummary, SkepticAssessment, SkepticInput, SurvivingIdea, TraceEvent,
+    DroppedIdea,
+    DuplicateCheck,
+    EvidenceItem,
+    GapAnalystInput,
+    GapFinding,
+    GapRecord,
+    GenerationRequest,
+    GenerationResult,
+    HoursReport,
+    Idea,
+    IdeatorInput,
+    Objection,
+    RefineTask,
+    RoundSummary,
+    SkepticAssessment,
+    SkepticInput,
+    SurvivingIdea,
+    TraceEvent,
     make_gap_id,
 )
 from .text import short
@@ -66,7 +85,7 @@ class DebateOrchestrator:
     def _call(self, agent, method: str, inp, round_number: int):
         try:
             return getattr(agent, method)(inp)
-        except Exception as exc:  # noqa: BLE001 - any agent error aborts the run
+        except Exception as exc:
             raise AgentFailure(getattr(agent, "name", type(agent).__name__), round_number, exc) from exc
 
     def _coerce(self, raw, model, label: str, warnings: list[str]):
@@ -385,6 +404,7 @@ class DebateOrchestrator:
         ev = [evidence[e] for e in ev_ids]
         platforms = sorted({e.source for e in ev})
         h, d = st.hours, st.dup
+        assert h is not None and d is not None
         warnings = [o.text for o in st.caveats]
         if h.missing_skills:
             warnings.append(f"Requires skills the student does not list: {', '.join(h.missing_skills)} "
@@ -392,7 +412,7 @@ class DebateOrchestrator:
         if d.verdict == "no_reference_products":
             warnings.append("Not compared with any existing product (none supplied).")
         expl = (f"Survived round {st.survived_round}"
-                f"{' after refinement (v%d)' % idea.version if st.refined else ''}. "
+                f"{f' after refinement (v{idea.version})' if st.refined else ''}. "
                 f"Grounded in {len(ev)} evidence item(s) from {len(platforms)} platform(s) "
                 f"({', '.join(platforms)}) and {len(used_gaps)} gap(s). "
                 f"Needs about {h.effective:g} h of {h.usable:g} usable h "

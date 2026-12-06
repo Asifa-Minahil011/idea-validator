@@ -14,7 +14,6 @@ from services.validation.src.models import EvidenceItem as M9Evidence
 from services.validation.src.projection import to_m11_scores
 from services.validation.src.scorers import run_scorers
 
-
 M8_URL = os.getenv("M8_URL", "http://idea-generator:8000").rstrip("/")
 M11_URL = os.getenv("VERDICT_URL", "http://verdict:8000").rstrip("/")
 TIMEOUT = float(os.getenv("ORCHESTRATOR_TIMEOUT", "30"))
