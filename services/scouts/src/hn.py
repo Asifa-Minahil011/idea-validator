@@ -41,7 +41,7 @@ def scout(pages: int = 5, per_page: int = 100) -> list[dict]:
         try:
             data = fetch(url)
         except httpx.HTTPError as e:
-            print(f"page {page} failed: {e}")  # keep what we already have
+            print(f"page {page} failed: {e}")  # failure handling: stop, keep what we have
             break
         hits = json.loads(data["body"]).get("hits", [])
         if not hits:

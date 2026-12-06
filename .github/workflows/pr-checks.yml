@@ -1,0 +1,115 @@
+name: pr-checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: pr-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gateway:
+    name: gateway (lint, types, tests)
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: services/gateway } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "20", cache: npm, cache-dependency-path: services/gateway/package-lock.json }
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+
+  ui:
+    name: ui (types, component tests, build)
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: services/ui } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "20", cache: npm, cache-dependency-path: services/ui/package-lock.json }
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+
+  python:
+    name: python (ruff, mypy, unit tests)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - name: Install
+        run: |
+          pip install ruff mypy pytest
+          [ -f requirements-dev.txt ] && pip install -r requirements-dev.txt || true
+      - name: Lint and types
+        run: |
+          if ls services/*/src/*.py >/dev/null 2>&1; then
+            ruff check services jobs eval || exit 1
+            for d in services/*/; do
+              if ls "$d"src/*.py >/dev/null 2>&1; then
+                (cd "$d" && mypy src --ignore-missing-imports) || exit 1
+              fi
+            done
+          else
+            echo "no python services yet"
+          fi
+      - name: Unit tests (verdict engine, connectors, sanitiser, ingestion dedupe)
+        run: |
+          for d in services/agentops services/verdict services/tools services/scouts jobs/ingestion; do
+            if [ -d "$d" ] && ls "$d"/test*.py "$d"/tests/*.py >/dev/null 2>&1; then pytest "$d" -q || exit 1; fi
+          done
+
+  retrieval-gate:
+    name: retrieval quality gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - name: Compare recorded recall with baseline
+        run: |
+          # The live run (eval/retrieval/run_eval.py --gate) needs the kb service and embeddings,
+          # which CI does not start. This step checks the last recorded results against the baseline.
+          python - <<'PY'
+          import json, sys
+          from pathlib import Path
+          d = Path("eval/retrieval")
+          res = json.loads((d / "results.json").read_text())
+          base = json.loads((d / "baseline.json").read_text())
+          print("results ", res)
+          print("baseline", base)
+          if res["hybrid"] < base["hybrid"] - 0.02:
+              sys.exit(f"FAIL: hybrid recall {res['hybrid']} below baseline {base['hybrid']}")
+          print("OK: hybrid recall within 0.02 of baseline")
+          PY
+
+  docker:
+    name: docker build and Trivy scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and scan every service that has a Dockerfile
+        run: |
+          set -e
+          for df in services/*/Dockerfile; do
+            svc=$(basename "$(dirname "$df")")
+            echo "::group::$svc"
+            docker build -t "$svc:${{ github.sha }}" "services/$svc"
+            docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.56.2 \
+              image --exit-code 1 --severity CRITICAL --ignore-unfixed --no-progress "$svc:${{ github.sha }}"
+            echo "::endgroup::"
+          done
+
+  manifests:
+    name: kubernetes manifest validation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: kubeconform
+        run: |
+          curl -sSL https://github.com/yannh/kubeconform/releases/download/v0.6.7/kubeconform-linux-amd64.tar.gz | tar xz
+          ./kubeconform -strict -summary -ignore-missing-schemas k8s/*.yaml

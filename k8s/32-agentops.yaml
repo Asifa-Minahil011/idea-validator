@@ -1,0 +1,51 @@
+# M13 AgenticOps: traces (volume), budgets, drift reports, dashboard at http://idea.local/agentops/dashboard
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: agentops
+  namespace: idea-validator
+spec:
+  serviceName: agentops
+  replicas: 1
+  selector:
+    matchLabels: { app: agentops }
+  template:
+    metadata:
+      labels: { app: agentops }
+    spec:
+      securityContext: { fsGroup: 1000 }
+      containers:
+        - name: agentops
+          image: localhost:5001/agentops:dev
+          ports: [{ containerPort: 8000 }]
+          envFrom: [{ configMapRef: { name: platform-config } }]
+          env:
+            - { name: BUDGETS_PATH, value: /etc/budgets/budgets.json }
+            - { name: TRACE_DIR, value: /data/traces }
+            - { name: DRIFT_DIR, value: /data/drift }
+          readinessProbe: { httpGet: { path: /ready, port: 8000 }, periodSeconds: 5 }
+          livenessProbe: { httpGet: { path: /health, port: 8000 }, initialDelaySeconds: 10, periodSeconds: 10 }
+          securityContext: { runAsNonRoot: true, runAsUser: 1000, allowPrivilegeEscalation: false }
+          resources:
+            requests: { cpu: 25m, memory: 64Mi }
+            limits: { cpu: 250m, memory: 128Mi }
+          volumeMounts:
+            - { name: data, mountPath: /data }
+            - { name: budgets, mountPath: /etc/budgets }
+      volumes:
+        - name: budgets
+          configMap: { name: budgets }
+  volumeClaimTemplates:
+    - metadata: { name: data }
+      spec:
+        accessModes: ["ReadWriteOnce"]
+        resources: { requests: { storage: 1Gi } }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: agentops
+  namespace: idea-validator
+spec:
+  selector: { app: agentops }
+  ports: [{ port: 8000, targetPort: 8000 }]
