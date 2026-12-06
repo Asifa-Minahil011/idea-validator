@@ -38,6 +38,7 @@ class SearchRequest(BaseModel):
     source: str | None = None
     niche: str | None = None
     since: str | None = None  # YYYY-MM-DD
+    mode: str = "hybrid"  # hybrid | vector | keyword
 
 
 @app.get("/health")
@@ -90,8 +91,8 @@ def keyword_hits(req: SearchRequest, n: int) -> list[dict]:
 @app.post("/search")
 def search(req: SearchRequest):
     n = max(req.k * 4, 20)
-    vec = vector_hits(req, n)
-    kw = keyword_hits(req, n)
+    vec = vector_hits(req, n) if req.mode in ("hybrid", "vector") else []
+    kw = keyword_hits(req, n) if req.mode in ("hybrid", "keyword") else []
     # filters not supported natively on vectors for niche/since: apply after the fact
     if req.since:
         vec = [h for h in vec if h.get("date", "") >= req.since]
