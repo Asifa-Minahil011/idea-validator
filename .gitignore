@@ -1,11 +1,26 @@
+# Dependencies and build output
 node_modules/
 dist/
+
+# Environment and secrets
 .env
 *.log
+
+# Python
 __pycache__/
 .venv/
+.pytest_cache/
+*.pyc
+
+# Runtime and evaluation data
 traces/
 eval/results/
+data/
+
+# Models and weights
+models/
 *.gguf
 *.safetensors
+
+# OS files
 .DS_Store
