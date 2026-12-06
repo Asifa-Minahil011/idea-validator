@@ -38,7 +38,7 @@ async def ready():
     try:
         await r.ping()
         return {"status": "ready"}
-    except Exception:  # noqa: BLE001
+    except (redis.RedisError, OSError):
         raise HTTPException(503, "redis unreachable")
 
 
