@@ -12,7 +12,7 @@ spec:
     spec:
       containers:
         - name: tools
-          image: localhost:5001/tools:v1
+          image: localhost:5001/tools:dev
           imagePullPolicy: IfNotPresent
           ports: [{ containerPort: 8000 }]
           env:
