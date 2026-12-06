@@ -10,6 +10,7 @@ ALLOWED = {
     "api.github.com",
     "api.producthunt.com",
     "oauth.reddit.com",
+    "dev.to",
 }
 USER_AGENT = "IdeaValidatorBot/0.1 (university project; contact: you@example.com)"
 MIN_INTERVAL = {"api.github.com": 1.0}  # seconds between calls, per domain
@@ -57,6 +58,7 @@ ROBOTS_EXEMPT = {
     "api.github.com",
     "api.producthunt.com",
     "oauth.reddit.com",
+    "dev.to",
 }
 
 
