@@ -89,7 +89,7 @@ docs/              contracts, decisions, measurements, AI-usage log
 
 ## Contribution
 
-Git author names in this repo: `Asifa Minahil`, `Minah`, `ManahilAftab`. Fill the Name column before submitting.
+Git author names in this repo: `Asifa Minahil` (Person A), `Minah` (Mina Hassan, Person B) and `ManahilAftab` (Manahil Aftab, Person C).
 
 | Person | Name | Owned modules | Evidence in the repo |
 |---|---|---|---|
