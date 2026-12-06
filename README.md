@@ -89,12 +89,12 @@ docs/              contracts, decisions, measurements, AI-usage log
 
 ## Contribution
 
-Git author names in this repo: `Asifa Minahil`, `Minah`, `ManahilAftab`. Fill the Name column before submitting.
+Git author names in this repo: `Asifa Minahil` (Person A), `Minah` (Mina Hassan, Person B) and `ManahilAftab` (Manahil Aftab, Person C).
 
 | Person | Name | Owned modules | Evidence in the repo |
 |---|---|---|---|
-| A: Data and ML | _fill in_ | scouts, ingestion, kb (hybrid search), retrieval eval gate | `services/scouts`, `jobs/ingestion`, `services/kb`, `eval/retrieval` |
-| B: Agents and decision logic | _fill in_ | validation agents, tool layer, policy and sanitiser | `services/validation`, `services/tools` |
+| A: Data and ML | Asifa Minahil | scouts, ingestion, kb (hybrid search), retrieval eval gate | `services/scouts`, `jobs/ingestion`, `services/kb`, `eval/retrieval` |
+| B: Agents and decision logic | Mina Hassan | validation agents, tool layer, policy and sanitiser | `services/validation`, `services/tools` |
 | C: Product and platform | Maha | M1 UI and gateway, M2 profile/session/cache, M13 AgenticOps, M14 platform | `services/gateway`, `services/ui`, `services/agentops`, `k8s/`, `.github/`, `Jenkinsfile`, `infra/jenkins`, `scripts/`, `docs/` |
 
 ## Current limits (read before demoing)
