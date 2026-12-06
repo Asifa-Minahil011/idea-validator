@@ -43,7 +43,7 @@ jobs:
         with: { python-version: "3.12", cache: pip }
       - name: Install
         run: |
-          pip install ruff mypy pytest pydantic
+          pip install ruff mypy pytest
           [ -f requirements-dev.txt ] && pip install -r requirements-dev.txt || true
       - name: Lint and types
         run: |
